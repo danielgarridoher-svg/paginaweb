@@ -2424,12 +2424,12 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
   var(--grad-bg-dark);
 }
 .geo-sl-interface{
- position:absolute;z-index:1;right:clamp(8px,3vw,48px);top:50%;
- width:min(55vw,760px);height:auto;max-height:78%;object-fit:contain;object-position:center;
- transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-9deg) rotateX(2deg) scale(1.04);
- border:1px solid rgba(169,200,255,.30);border-radius:20px;
- opacity:.88;filter:saturate(1.02) contrast(1.08);mix-blend-mode:screen;
- box-shadow:0 24px 80px rgba(0,0,0,.32),0 0 58px rgba(46,130,240,.24);
+ position:absolute;z-index:3;right:clamp(8px,3vw,48px);top:50%;
+ width:min(58vw,800px);height:auto;max-height:88%;object-fit:contain;object-position:center;
+ transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-7deg) rotateX(1deg) scale(1.06);
+ border:1px solid rgba(190,220,255,.48);border-radius:20px;
+ opacity:1;filter:saturate(1.12) contrast(1.12) brightness(1.12);
+ box-shadow:0 26px 85px rgba(0,0,0,.30),0 0 64px rgba(46,130,240,.32),0 0 26px rgba(0,184,189,.18);
  pointer-events:none;will-change:transform;
 }
 .geo-sl-hero:before{
@@ -2450,12 +2450,12 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-particles{z-index:2}
 @media(max-width:900px){
  .geo-sl-hero .mp-co>*:not(.mp-bc){max-width:100%}
- .geo-sl-interface{right:-4%;width:62%;max-height:70%;top:50%;opacity:.78}
+ .geo-sl-interface{right:-2%;width:66%;max-height:78%;top:50%;opacity:.94}
  .geo-sl-hero:after{background:linear-gradient(90deg,rgba(8,13,27,.48),rgba(8,13,27,.2)),radial-gradient(ellipse at 78% 50%,transparent 0 18%,rgba(8,13,27,.22) 72%,rgba(8,13,27,.42) 100%)}
 }
 @media(max-width:560px){
  .geo-sl-hero .mp-co>*:not(.mp-bc){max-width:100%}
- .geo-sl-interface{right:-18%;width:92%;max-height:48%;top:68%;opacity:.42}
+ .geo-sl-interface{right:-12%;width:104%;max-height:56%;top:67%;opacity:.82;transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) rotateY(-4deg) scale(1.02)}
 }
 .geo-sl-hero .mp-bc,.geo-sl-hero .mp-bc a{color:#D6E7F8}
 .geo-sl-hero .geo-sl-eyebrow{color:var(--simlab-yellow);text-shadow:0 0 22px rgba(255,199,44,.32)}
