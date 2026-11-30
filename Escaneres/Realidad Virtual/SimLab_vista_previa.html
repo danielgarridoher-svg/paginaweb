@@ -2514,7 +2514,8 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-hero .geo-sl-btn:hover{box-shadow:0 10px 34px rgba(0,184,189,.3),0 0 48px rgba(46,130,240,.2)}
 .geo-sl-hero .geo-sl-btn.alt{background:rgba(255,255,255,.055);border:1px solid rgba(220,230,255,.52);color:#F7F8FC}
 
-/* Cada sección tiene su propio fondo a sangre: no se extiende a secciones vecinas. */
+/* Alternancia cromática global: oscuro / claro / oscuro / claro.
+   Cada fondo ocupa el ancho completo de su sección, sin invadir las vecinas. */
 .geo-sl-page #que-es,
 .geo-sl-page #diferencia,
 .geo-sl-page #vr,
@@ -2522,7 +2523,9 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-page #collab,
 .geo-sl-page #por-que,
 .geo-sl-page #faq,
-.geo-sl-page #contacto-simlab{position:relative;isolation:isolate}
+.geo-sl-page #contacto-simlab{
+ position:relative;isolation:isolate
+}
 .geo-sl-page #que-es::before,
 .geo-sl-page #diferencia::before,
 .geo-sl-page #vr::before,
@@ -2531,114 +2534,131 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-page #por-que::before,
 .geo-sl-page #faq::before,
 .geo-sl-page #contacto-simlab::before{
- content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;
- transform:translateX(-50%);pointer-events:none
+ content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;
+ width:100vw;transform:translateX(-50%);pointer-events:none
 }
 
-/* 1. Turquesa desvanecido a azul: explicación general. */
+/* 1. OSCURO — introducción: navy con luz turquesa/azul. */
 .geo-sl-page #que-es::before{
- background:linear-gradient(125deg,#F5FFFF 0%,#E2F8F6 48%,#E8F1FF 100%)
+ background:radial-gradient(ellipse at 82% 8%,var(--glow-turquesa),transparent 48%),var(--grad-bg-dark)
 }
-.geo-sl-page #que-es{color:#172B45}
-.geo-sl-page #que-es h2{
- background:linear-gradient(100deg,#1558C0 0%,#2E82F0 52%,#00B8BD 100%);
- background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent
+.geo-sl-page #que-es{color:var(--on-dark)}
+.geo-sl-page #que-es h2{color:var(--on-dark-heading)}
+.geo-sl-page #que-es .geo-sl-sub,
+.geo-sl-page #que-es .geo-sl-ar p{color:var(--on-dark-desc)}
+.geo-sl-page #que-es .geo-sl-highlight,
+.geo-sl-page #diferencia .geo-sl-highlight,
+.geo-sl-page #vr .geo-sl-highlight,
+.geo-sl-page #composer .geo-sl-highlight,
+.geo-sl-page #collab .geo-sl-highlight,
+.geo-sl-page #por-que .geo-sl-highlight,
+.geo-sl-page #faq .geo-sl-highlight,
+.geo-sl-page #contacto-simlab .geo-sl-highlight{
+ background:var(--grad-text-dark);background-clip:text;-webkit-background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent
 }
-.geo-sl-page #que-es .geo-sl-sub{color:#526783}
-.geo-sl-page #que-es .geo-sl-ar div{background:rgba(255,255,255,.9);border-color:#C9D9EB;color:#172B45;box-shadow:0 12px 32px rgba(21,65,120,.07)}
-.geo-sl-page #que-es .geo-sl-ar p{color:#526783}
-.geo-sl-page #que-es .geo-sl-ar div.on{background:linear-gradient(145deg,#FFFFFF 0%,#EAF3FF 100%);border-color:#00AEB5}
+.geo-sl-page #que-es .geo-sl-ar div{
+ background:rgba(255,255,255,.97);border-color:rgba(255,255,255,.78);
+ color:var(--foreground);box-shadow:0 12px 32px rgba(0,0,0,.18)
+}
+.geo-sl-page #que-es .geo-sl-ar div.on{
+ background:linear-gradient(145deg,#FFFFFF 0%,#EAF3FF 100%);border-color:var(--primary)
+}
 
-/* Comparación VR/Composer: bloque oscuro navy-azul dentro de la alternancia visual. */
+/* 2. CLARO — comparación: turquesa desvanecido a azul. */
 .geo-sl-page #diferencia::before{
- background:radial-gradient(ellipse at 82% 8%,rgba(0,184,189,.18),transparent 48%),linear-gradient(125deg,#0C1422 0%,#10213A 55%,#0E1B33 100%)
+ background:linear-gradient(125deg,#F1FFFF 0%,#DDF7F5 48%,#E8F1FF 100%)
 }
-.geo-sl-page #diferencia{color:#F4F6F9}
-.geo-sl-page #diferencia h2{color:#F2F7FF}
-.geo-sl-page #diferencia h2 .geo-sl-highlight{
- background:linear-gradient(100deg,#8AF5F0 0%,#A9C8FF 55%,#2E82F0 100%);
- background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent
-}
-.geo-sl-page #diferencia .geo-sl-sub{color:#D6E7F8}
+.geo-sl-page #diferencia{color:var(--foreground)}
+.geo-sl-page #diferencia h2{color:var(--heading)}
+.geo-sl-page #diferencia .geo-sl-sub{color:var(--muted-foreground)}
 .geo-sl-page #diferencia .geo-sl-pro{
  background:linear-gradient(145deg,#FFFFFF 0%,#F5F8FF 100%);
- border:1px solid rgba(255,255,255,.78);color:#172B45;
- box-shadow:0 14px 34px rgba(0,0,0,.22)
+ border:1px solid var(--border-2);color:var(--foreground);
+ box-shadow:0 14px 34px rgba(21,65,120,.09)
 }
 .geo-sl-page #diferencia .geo-sl-pro .for,
-.geo-sl-page #diferencia .geo-sl-pro li{color:#40546D}
+.geo-sl-page #diferencia .geo-sl-pro li{color:var(--muted-foreground)}
 .geo-sl-page #diferencia .geo-sl-pro.vr{border-top:3px solid #902DDC}
 .geo-sl-page #diferencia .geo-sl-pro.cp{border-top:3px solid #FFC72C}
 .geo-sl-page #diferencia .geo-sl-pick div{
- background:rgba(16,33,58,.82);border:1px solid rgba(138,245,240,.24);color:#F2F7FF;
- box-shadow:0 8px 24px rgba(0,0,0,.18)
+ background:rgba(255,255,255,.88);border:1px solid var(--border-2);
+ color:var(--foreground);box-shadow:0 8px 24px rgba(21,65,120,.07)
 }
-.geo-sl-page #diferencia .geo-sl-pick .v{color:#C99AFF}
-.geo-sl-page #diferencia .geo-sl-pick .c{color:#FFD76A}
+.geo-sl-page #diferencia .geo-sl-pick .v{color:#7B35B5}
+.geo-sl-page #diferencia .geo-sl-pick .c{color:#805A12}
 
-/* 3. Morado a negro: SimLab VR. */
+/* 3. OSCURO — SimLab VR: morado desvanecido a negro. */
 .geo-sl-page #vr::before{
  background:radial-gradient(ellipse at 82% 8%,rgba(144,45,220,.30),transparent 50%),linear-gradient(135deg,#241039 0%,#171025 54%,#080A10 100%)
 }
-.geo-sl-page #vr{color:#F4F6F9}
-.geo-sl-page #vr .geo-sl-card{background:rgba(255,255,255,.97);border-color:rgba(255,255,255,.78);box-shadow:0 14px 38px rgba(0,0,0,.2)}
+.geo-sl-page #vr{color:var(--on-dark)}
+.geo-sl-page #vr h2{color:var(--on-dark-heading)}
+.geo-sl-page #vr .geo-sl-sub{color:var(--on-dark-desc)}
+.geo-sl-page #vr .geo-sl-card{
+ background:rgba(255,255,255,.97);border-color:rgba(255,255,255,.78);
+ box-shadow:0 14px 38px rgba(0,0,0,.2)
+}
 .geo-sl-page #vr .geo-sl-card h3{color:#2A1466}
-.geo-sl-page #vr .geo-sl-card p{color:#526783}
+.geo-sl-page #vr .geo-sl-card p{color:var(--muted-foreground)}
 
-/* 4. Amarillo a negro: SimLab Composer. */
+/* 4. CLARO — SimLab Composer: amarillo suave hacia blanco/azul. */
 .geo-sl-page #composer::before{
- background:radial-gradient(ellipse at 18% 10%,rgba(255,199,44,.25),transparent 48%),linear-gradient(135deg,#48320B 0%,#21190D 48%,#080808 100%)
+ background:radial-gradient(ellipse at 18% 10%,rgba(255,199,44,.20),transparent 48%),linear-gradient(125deg,#FFF9E8 0%,#FFFDF6 48%,#EAF1FF 100%)
 }
-.geo-sl-page #composer{color:#F7F4EA}
-.geo-sl-page #composer .geo-sl-card{background:rgba(255,255,255,.97);border-color:rgba(255,255,255,.78);box-shadow:0 14px 38px rgba(0,0,0,.2)}
+.geo-sl-page #composer{color:var(--foreground)}
+.geo-sl-page #composer h2{color:var(--heading)}
+.geo-sl-page #composer .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #composer .geo-sl-card{
+ background:rgba(255,255,255,.97);border-color:var(--border-2);
+ box-shadow:0 14px 38px rgba(21,65,120,.09)
+}
 .geo-sl-page #composer .geo-sl-card h3{color:#805A12}
-.geo-sl-page #composer .geo-sl-card p{color:#526783}
+.geo-sl-page #composer .geo-sl-card p{color:var(--muted-foreground)}
 
-/* 5. Turquesa luminoso: colaboración. */
+/* 5. OSCURO — VR Collaboration: navy/azul con acento turquesa. */
 .geo-sl-page #collab::before{
- background:linear-gradient(125deg,#F1FFFF 0%,#DDF7F5 52%,#E8F1FF 100%)
+ background:radial-gradient(ellipse at 18% 12%,rgba(0,184,189,.20),transparent 50%),linear-gradient(125deg,#0C1422 0%,#102B43 52%,#0E1B33 100%)
 }
-.geo-sl-page #collab{background:transparent;border-color:transparent;color:#172B45;box-shadow:none}
-.geo-sl-page #collab h2{color:#183458}
+.geo-sl-page #collab{background:transparent;border-color:transparent;color:var(--on-dark);box-shadow:none}
+.geo-sl-page #collab h2{color:var(--on-dark-heading)}
 .geo-sl-page #collab .geo-sl-sub,
-.geo-sl-page #collab li{color:#526783}
+.geo-sl-page #collab li{color:var(--on-dark-desc)}
 
-/* 6. Turquesa y azul: razones para elegir Model Pro. */
+/* 6. CLARO — razones para elegir Model Pro: turquesa a azul. */
 .geo-sl-page #por-que::before{
  background:linear-gradient(125deg,#F5FFFF 0%,#E6F7F8 48%,#EAF1FF 100%)
 }
-.geo-sl-page #por-que{color:#172B45}
-.geo-sl-page #por-que h2{
- background:linear-gradient(100deg,#1558C0 0%,#2E82F0 52%,#00B8BD 100%);
- background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent
+.geo-sl-page #por-que{color:var(--foreground)}
+.geo-sl-page #por-que h2{color:var(--heading)}
+.geo-sl-page #por-que .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #por-que .geo-sl-why div{
+ background:rgba(255,255,255,.94);border:1px solid var(--border-2);
+ box-shadow:0 10px 28px rgba(21,65,120,.07)
 }
-.geo-sl-page #por-que .geo-sl-sub{color:#526783}
-.geo-sl-page #por-que .geo-sl-why div{background:rgba(255,255,255,.9);border:1px solid #D6E3F1;box-shadow:0 10px 28px rgba(21,65,120,.07)}
-.geo-sl-page #por-que .geo-sl-why b{color:#183458}
-.geo-sl-page #por-que .geo-sl-why span{color:#526783}
+.geo-sl-page #por-que .geo-sl-why b{color:var(--heading)}
+.geo-sl-page #por-que .geo-sl-why span{color:var(--muted-foreground)}
 
-/* 7. Amarillo a negro: preguntas frecuentes. */
+/* 7. OSCURO — FAQ: amarillo SimLab desvanecido a negro. */
 .geo-sl-page #faq::before{
- background:radial-gradient(ellipse at 82% 8%,rgba(255,199,44,.24),transparent 48%),linear-gradient(135deg,#38290D 0%,#17130B 52%,#080808 100%)
+ background:radial-gradient(ellipse at 82% 8%,rgba(255,199,44,.20),transparent 48%),linear-gradient(135deg,#38290D 0%,#17130B 52%,#080808 100%)
 }
-.geo-sl-page #faq{color:#F4F6F9}
-.geo-sl-page #faq h2{
- background:linear-gradient(100deg,#FFF0B8 0%,#FFC72C 52%,#F4F6F9 100%);
- background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent
-}
+.geo-sl-page #faq{color:var(--on-dark)}
+.geo-sl-page #faq h2{color:var(--on-dark-heading)}
 .geo-sl-page #faq summary{color:#FFF4D2}
 .geo-sl-page #faq details{background:rgba(18,17,14,.88);border-color:rgba(255,199,44,.24)}
 .geo-sl-page #faq details p{color:#E7DFCD}
 
-/* 8. Turquesa a negro: cierre y contacto; formulario claro para facilitar su uso. */
+/* 8. CLARO — contacto: cierre luminoso turquesa/azul; formulario blanco. */
 .geo-sl-page #contacto-simlab::before{
- background:radial-gradient(ellipse at 15% 10%,rgba(0,184,189,.28),transparent 52%),linear-gradient(130deg,#0D5260 0%,#102B43 48%,#0C1422 100%)
+ background:linear-gradient(125deg,#F1FFFF 0%,#E2F8F6 48%,#E8F1FF 100%)
 }
-.geo-sl-page #contacto-simlab{color:#F4F6F9}
-.geo-sl-page #contacto-simlab h2{color:#F4F6F9}
-.geo-sl-page #contacto-simlab .geo-sl-formbox{background:#FFFFFF;color:#172B45}
-.geo-sl-page #contacto-simlab .geo-sl-formbox h2{color:#183458}
-.geo-sl-page #contacto-simlab .geo-sl-formbox p{color:#526783}
+.geo-sl-page #contacto-simlab{color:var(--foreground)}
+.geo-sl-page #contacto-simlab h2{color:var(--heading)}
+.geo-sl-page #contacto-simlab .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #contacto-simlab .geo-sl-formbox{background:#FFFFFF;color:var(--foreground);border-color:var(--border-2)}
+.geo-sl-page #contacto-simlab .geo-sl-formbox h2{color:var(--heading)}
+.geo-sl-page #contacto-simlab .geo-sl-formbox p{color:var(--muted-foreground)}
 </style>
 
 <style id="geo-sl-floating-navigation">
@@ -2737,7 +2757,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 </div>
 
 <div class="mp-co">
-<section class="geo-sl-sec" id="que-es"><h2>¿Qué es SimLab?</h2>
+<section class="geo-sl-sec" id="que-es"><h2><span class="geo-sl-highlight">¿Qué es SimLab?</span></h2>
 <p class="geo-sl-sub">Es software para que un modelo 3D deje de ser solo un archivo y se pueda ver, recorrer y presentar: un recorrido en realidad virtual, una imagen realista, una animación o un PDF 3D que se gira con el mouse.</p>
 <div class="geo-sl-ar">
 <div class="on"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2h-3.5l-1.7-2.2a2 2 0 0 0-3.6 0L9.5 17H6a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="8.5" cy="12.5" r="1"/><circle cx="15.5" cy="12.5" r="1"/></svg><h3>Realidad virtual (VR)</h3><p>Entras a un entorno 100 % digital con un visor, o lo recorres en una pantalla. Aquí no ves tu entorno real.</p><em>Lo que hace SimLab VR</em></div>
@@ -2760,7 +2780,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 </div>
 
 <div class="mp-co">
-<section class="geo-sl-prod" id="vr"><div class="geo-sl-prodhead vrh"><div><svg class="geo-sl-ico" style="width:46px;height:46px;color:#fff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2h-3.5l-1.7-2.2a2 2 0 0 0-3.6 0L9.5 17H6a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="8.5" cy="12.5" r="1"/><circle cx="15.5" cy="12.5" r="1"/></svg></div><div><h2>SimLab VR: experiencias de realidad virtual sin programar</h2><p>Importa tu modelo, agrégale interacciones y compártelo para que se recorra con visor, PC, tableta o celular.</p></div></div>
+<section class="geo-sl-prod" id="vr"><div class="geo-sl-prodhead vrh"><div><svg class="geo-sl-ico" style="width:46px;height:46px;color:#fff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2h-3.5l-1.7-2.2a2 2 0 0 0-3.6 0L9.5 17H6a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="8.5" cy="12.5" r="1"/><circle cx="15.5" cy="12.5" r="1"/></svg></div><div><h2><span class="geo-sl-highlight">SimLab VR</span>: experiencias de realidad virtual sin programar</h2><p>Importa tu modelo, agrégale interacciones y compártelo para que se recorra con visor, PC, tableta o celular.</p></div></div>
 <div class="geo-sl-cards">
 <div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><h3>Capacitación y educación</h3><p>Seguridad, procesos, mantenimiento, clases y laboratorios, con práctica sin riesgos.</p></div>
 <div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg><h3>Demostración de producto</h3><p>Muestra maquinaria, equipos o mobiliario sin moverlos, donde esté tu cliente.</p></div>
@@ -2787,7 +2807,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 </div>
 
 <div class="mp-co">
-<section class="geo-sl-prod cpc" id="composer"><div class="geo-sl-prodhead cph"><div><svg class="geo-sl-ico" style="width:46px;height:46px;color:#2B1D00" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg></div><div><h2>SimLab Composer: prepara y presenta tu modelo 3D</h2><p>Todo lo que necesitas para que tu diseño se vea bien y se entienda, antes de fabricarlo o de venderlo.</p></div></div>
+<section class="geo-sl-prod cpc" id="composer"><div class="geo-sl-prodhead cph"><div><svg class="geo-sl-ico" style="width:46px;height:46px;color:#2B1D00" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg></div><div><h2><span class="geo-sl-highlight">SimLab Composer</span>: prepara y presenta tu modelo 3D</h2><p>Todo lo que necesitas para que tu diseño se vea bien y se entienda, antes de fabricarlo o de venderlo.</p></div></div>
 <div class="geo-sl-cards">
 <div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><h3>Imágenes realistas</h3><p>Renders fotorrealistas para catálogos, propuestas y presentaciones.</p></div>
 <div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg><h3>Animaciones</h3><p>Ensambles, vistas explosionadas y secuencias de mantenimiento en video.</p></div>
@@ -2811,14 +2831,14 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 
 <div class="mp-co">
 <section class="geo-sl-collab" id="collab"><span class="geo-sl-tag" style="background:#23885D;color:#fff">Complemento</span>
-<h2 style="font-size:clamp(24px,2.8vw,32px);margin-top:12px">VR Collaboration: varias personas en la misma experiencia</h2>
+<h2 style="font-size:clamp(24px,2.8vw,32px);margin-top:12px"><span class="geo-sl-highlight">VR Collaboration</span>: varias personas en la misma experiencia</h2>
 <p class="geo-sl-sub" style="margin-top:8px">Es un complemento de SimLab para que un grupo entre al mismo entorno virtual al mismo tiempo, aunque estén en ciudades distintas, cada quien con su visor, computadora o celular.</p>
 <ul><li>Capacitaciones en grupo con un instructor</li><li>Revisiones de diseño a escala real con tu equipo o tu cliente</li><li>Reuniones y presentaciones inmersivas</li><li>Las personas invitadas entran con el visor gratuito de SimLab</li></ul>
 <div class="geo-sl-btns" style="margin-top:20px"><a class="geo-sl-btn" style="background:#23885D" href="#contacto-simlab">Cotizar VR Collaboration</a></div>
 <span class="mp-val">VR Collaboration tiene costo adicional (se cotiza aparte). Datos tomados de SimLab: hasta 30 participantes en tiempo real y pueden entrar desde visor, PC o celular; solo quien organiza necesita la licencia. Validar con Daniel (ingeniero de SimLab) antes de publicar. Decisión: ¿sección en esta página (lo que propongo) o página aparte?</span>
 </section>
 
-<section class="geo-sl-sec" id="por-que"><h2>Por qué SimLab con Model Pro</h2><p class="geo-sl-sub">Te mostramos qué puede hacer SimLab con tus propios modelos y te acompañamos hasta que tu equipo lo use.</p>
+<section class="geo-sl-sec" id="por-que"><h2>Por qué <span class="geo-sl-highlight">SimLab con Model Pro</span></h2><p class="geo-sl-sub">Te mostramos qué puede hacer SimLab con tus propios modelos y te acompañamos hasta que tu equipo lo use.</p>
 <div class="geo-sl-why">
 <div><b>Distribuidor único de SimLab VR en México</b><span>Relación directa con SimLab y atención cercana en México.</span></div>
 <div><b>Más de 7 años con SimLab</b><span>Experiencia real llevándolo a empresas y escuelas.</span></div>
@@ -2838,7 +2858,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 <span class="mp-val">la primera foto es provisional (es del archivo de capacitaciones). Mejor con fotos donde se vean los visores Meta, para que se entienda que es realidad virtual. Si quieres nombrar al Tec de Monterrey Campus Hidalgo / Puebla u otras escuelas, hay que confirmar que nos autorizan</span>
 </section>
 
-<section class="geo-sl-sec geo-sl-faq" id="faq"><h2>Preguntas frecuentes</h2>
+<section class="geo-sl-sec geo-sl-faq" id="faq"><h2><span class="geo-sl-highlight">Preguntas frecuentes</span></h2>
 <div style="margin-top:20px">
 <details><summary>¿Necesito saber programar?</summary><p>No. Las interacciones y los cuestionarios se arman de forma visual, sin escribir código.</p></details>
 <details><summary>¿Necesito un visor de realidad virtual?</summary><p>No es indispensable. Las experiencias también se pueden ver en una computadora, tableta o celular, aunque la sensación de estar dentro se vive mejor con visor. En nuestras demostraciones usamos Meta Quest 3, que funciona de forma independiente, sin computadora.</p></details>
@@ -2853,7 +2873,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 </div>
 
 <section class="geo-sl-form" id="contacto-simlab"><div class="mp-co"><div class="geo-sl-formbox">
-<div><h2>Platícanos qué quieres lograr</h2><p class="t">Cuéntanos qué quieres mostrar, enseñar o presentar. Te respondemos en menos de 24 horas con una propuesta y una demostración con tus propios modelos.</p><p class="t">También puedes escribirnos a <a href="mailto:contacto@model-pro.com.mx">contacto@model-pro.com.mx</a>.</p></div>
+<div><h2><span class="geo-sl-highlight">Platícanos qué quieres lograr</span></h2><p class="t">Cuéntanos qué quieres mostrar, enseñar o presentar. Te respondemos en menos de 24 horas con una propuesta y una demostración con tus propios modelos.</p><p class="t">También puedes escribirnos a <a href="mailto:contacto@model-pro.com.mx">contacto@model-pro.com.mx</a>.</p></div>
 <div class="geo-ct-card" id="geo-ct-card">
 <form id="geo-ct-form" novalidate autocomplete="on" aria-label="Formulario de SimLab">
 <h2>¿En qué te podemos ayudar?</h2><p class="sub">Elige una o varias opciones.</p>
