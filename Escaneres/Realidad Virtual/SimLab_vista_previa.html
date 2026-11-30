@@ -2412,6 +2412,9 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 <style id="simlab-visual-refresh">
 /* SimLab x Model Pro — umbral inmersivo */
 :root{--simlab-purple:#902DDC;--simlab-yellow:#FFC72C;--simlab-ink:#20202A}
+.geo-sl-hero{min-height:620px}
+.geo-sl-hero .mp-co{min-height:620px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:92px;padding-bottom:88px}
+@media(max-width:700px){.geo-sl-hero,.geo-sl-hero .mp-co{min-height:590px}.geo-sl-hero .mp-co{padding-top:76px;padding-bottom:70px}}
 .geo-sl-hero{
  position:relative;isolation:isolate;overflow:hidden;color:#F4F6F9;
  background:
@@ -2803,14 +2806,14 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
  if(!hero||!canvas||!canvas.getContext)return;
  const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce)return;
- let w=0,h=0,dpr=1,raf=0,last=0,mouse={x:-9999,y:-9999,active:false},dust=[],sparks=[],rings=[];
+ let w=0,h=0,dpr=1,raf=0,last=0,mouse={x:-9999,y:-9999,active:false},dust=[],sparks=[],stars=[];
  const palette=['#902DDC','#FFC72C','#8AF5F0','#A9C8FF','#E9D4FF'];
  function resize(){
   const r=hero.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
   const n=Math.min(150,Math.max(65,Math.round(w/8)));
   dust=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.17,vy:(Math.random()-.5)*.17,r:Math.random()*1.45+.35,a:Math.random()*.48+.16,c:palette[Math.floor(Math.random()*palette.length)],p:Math.random()*6.28,z:Math.random()}));
-  sparks=Array.from({length:24},()=>({x:Math.random()*w,y:Math.random()*h,v:Math.random()*.35+.12,r:Math.random()*1.5+.5,p:Math.random()*6.28}));
+  sparks=Array.from({length:30},()=>({x:Math.random()*w,y:Math.random()*h,v:Math.random()*.42+.12,r:Math.random()*1.6+.45,p:Math.random()*6.28}));\n  stars=Array.from({length:78},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.45+.35,p:Math.random()*6.28,a:Math.random()*.65+.2,flare:Math.random()>.78,c:Math.random()>.65?'#FFC72C':(Math.random()>.5?'#E9D4FF':'#DDF8FF')}));
  }
  function move(e){const r=hero.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.active=true}
  function leave(){mouse.active=false}
@@ -2822,6 +2825,16 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
   const halo=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(w,h)*.48);
   halo.addColorStop(0,'rgba(144,45,220,.115)');halo.addColorStop(.42,'rgba(46,130,240,.045)');halo.addColorStop(1,'rgba(144,45,220,0)');
   ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
+  // Cielo de estrellas: puntos titilantes y destellos de cuatro puntas
+  for(const st of stars){
+   const twinkle=.28+.72*(.5+.5*Math.sin(t*1.25+st.p));
+   ctx.globalAlpha=st.a*twinkle;ctx.fillStyle=st.c;ctx.shadowBlur=st.flare?18:7;ctx.shadowColor=st.c;
+   ctx.beginPath();ctx.arc(st.x,st.y,st.r*(st.flare?1.35:1),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+   if(st.flare&&twinkle>.72){
+    const len=st.r*5.5*twinkle;ctx.globalAlpha=st.a*twinkle*.68;ctx.strokeStyle=st.c;ctx.lineWidth=.75;
+    ctx.beginPath();ctx.moveTo(st.x-len,st.y);ctx.lineTo(st.x+len,st.y);ctx.moveTo(st.x,st.y-len*1.5);ctx.lineTo(st.x,st.y+len*1.5);ctx.stroke();
+   }
+  }
   // Polvo estelar y conexiones
   for(let i=0;i<dust.length;i++){
    const p=dust[i];p.x+=p.vx;p.y+=p.vy;
