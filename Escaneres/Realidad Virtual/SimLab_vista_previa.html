@@ -2416,23 +2416,21 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-hero .mp-co{min-height:620px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:92px;padding-bottom:88px}
 @media(max-width:700px){.geo-sl-hero,.geo-sl-hero .mp-co{min-height:590px}.geo-sl-hero .mp-co{padding-top:76px;padding-bottom:70px}}
 .geo-sl-hero{
- position:relative;isolation:isolate;overflow:hidden;color:#F4F6F9;
+ position:relative;isolation:isolate;overflow:hidden;color:var(--on-dark);
  background:
-  radial-gradient(ellipse 52% 82% at 78% 48%,rgba(144,45,220,.27),transparent 72%),
-  radial-gradient(ellipse 38% 58% at 14% 100%,rgba(255,199,44,.12),transparent 72%),
-  radial-gradient(ellipse 60% 55% at 50% -25%,rgba(46,130,240,.18),transparent 75%),
-  linear-gradient(118deg,#080D1B 0%,#10152B 46%,#211239 100%);
+  radial-gradient(ellipse 58% 82% at 78% 48%,rgba(46,130,240,.30),transparent 72%),
+  radial-gradient(ellipse 38% 58% at 14% 100%,rgba(144,45,220,.18),transparent 72%),
+  radial-gradient(ellipse 60% 55% at 50% -25%,rgba(21,88,192,.28),transparent 75%),
+  var(--grad-bg-dark);
 }
 .geo-sl-interface{
- position:absolute;z-index:1;right:clamp(18px,4.5vw,76px);top:50%;
- width:min(49vw,690px);height:min(66%,430px);object-fit:cover;object-position:center;
- transform:translateY(-50%) perspective(1200px) rotateY(-11deg) rotateX(2deg) scale(1.02);
- border:1px solid rgba(210,220,255,.24);border-radius:22px;
- opacity:.43;filter:saturate(.88) contrast(1.08);
- box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 55px rgba(144,45,220,.18);
- -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 9%,#000 28%,#000 82%,transparent 100%);
- mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 9%,#000 28%,#000 82%,transparent 100%);
- pointer-events:none;
+ position:absolute;z-index:1;right:clamp(8px,3vw,48px);top:50%;
+ width:min(55vw,760px);height:auto;max-height:78%;object-fit:contain;object-position:center;
+ transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-9deg) rotateX(2deg) scale(1.04);
+ border:1px solid rgba(169,200,255,.30);border-radius:20px;
+ opacity:.88;filter:saturate(1.02) contrast(1.08);mix-blend-mode:screen;
+ box-shadow:0 24px 80px rgba(0,0,0,.32),0 0 58px rgba(46,130,240,.24);
+ pointer-events:none;will-change:transform;
 }
 .geo-sl-hero:before{
  content:"";position:absolute;z-index:0;inset:-35% -15%;pointer-events:none;opacity:.55;
@@ -2447,13 +2445,17 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
   radial-gradient(ellipse at 78% 50%,transparent 0 26%,rgba(8,13,27,.08) 68%,rgba(8,13,27,.32) 100%);
 }
 .geo-sl-hero .mp-co{position:relative;z-index:4}
+.geo-sl-hero .mp-co>*:not(.mp-bc){max-width:min(58%,680px)}
+.geo-sl-hero .mp-bc,.geo-sl-hero .geo-sl-badges,.geo-sl-hero .geo-sl-btns{position:relative;z-index:4}
 .geo-sl-particles{z-index:2}
 @media(max-width:900px){
- .geo-sl-interface{right:-8%;width:72%;height:52%;top:48%;opacity:.25;transform:translateY(-50%) perspective(1000px) rotateY(-8deg)}
+ .geo-sl-hero .mp-co>*:not(.mp-bc){max-width:100%}
+ .geo-sl-interface{right:-4%;width:62%;max-height:70%;top:50%;opacity:.78}
  .geo-sl-hero:after{background:linear-gradient(90deg,rgba(8,13,27,.48),rgba(8,13,27,.2)),radial-gradient(ellipse at 78% 50%,transparent 0 18%,rgba(8,13,27,.22) 72%,rgba(8,13,27,.42) 100%)}
 }
 @media(max-width:560px){
- .geo-sl-interface{right:-28%;width:100%;height:42%;top:62%;opacity:.18;transform:translateY(-50%) rotateY(-5deg)}
+ .geo-sl-hero .mp-co>*:not(.mp-bc){max-width:100%}
+ .geo-sl-interface{right:-18%;width:92%;max-height:48%;top:68%;opacity:.42}
 }
 .geo-sl-hero .mp-bc,.geo-sl-hero .mp-bc a{color:#D6E7F8}
 .geo-sl-hero .geo-sl-eyebrow{color:var(--simlab-yellow);text-shadow:0 0 22px rgba(255,199,44,.32)}
@@ -2473,6 +2475,35 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 @keyframes geoSlOrbit{from{transform:rotate(-13deg) scale(1)}to{transform:rotate(347deg) scale(1)}}
 @media(hover:none){.geo-sl-hero:before{animation-duration:90s}}
 @media(prefers-reduced-motion:reduce){.geo-sl-particles{display:none}.geo-sl-hero:before{animation:none}.geo-sl-hero .geo-sl-btn{transition:none}}
+
+/* Alternancia Model Pro: fondos navy oficiales */
+.geo-sl-page > .mp-co:has(> #que-es),
+.geo-sl-page > .mp-co:has(> #vr),
+.geo-sl-page > .mp-co:has(> #collab),
+.geo-sl-page > .mp-co:has(> #faq){position:relative;isolation:isolate}
+.geo-sl-page > .mp-co:has(> #que-es)::before,
+.geo-sl-page > .mp-co:has(> #vr)::before,
+.geo-sl-page > .mp-co:has(> #collab)::before,
+.geo-sl-page > .mp-co:has(> #faq)::before{
+ content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--bg-dark-section)
+}
+.geo-sl-page > .mp-co:has(> #que-es){color:var(--on-dark)}
+.geo-sl-page > .mp-co:has(> #que-es) .geo-sl-sec h2,
+.geo-sl-page > .mp-co:has(> #que-es) .geo-sl-sub{color:var(--on-dark-heading)}
+.geo-sl-page > .mp-co:has(> #que-es) .geo-sl-ar div{background:var(--dark-surface);border-color:var(--border);color:var(--on-dark)}
+.geo-sl-page > .mp-co:has(> #que-es) .geo-sl-ar p{color:var(--on-dark-desc)}
+.geo-sl-page > .mp-co:has(> #que-es) .geo-sl-ar div.on{background:var(--dark-elevated)}
+.geo-sl-page > .mp-co:has(> #vr) .geo-sl-prod{color:var(--on-dark)}
+.geo-sl-page > .mp-co:has(> #collab)::before{background:var(--grad-bg-dark)}
+.geo-sl-page > .mp-co:has(> #collab) .geo-sl-collab{background:var(--dark-surface);border-color:var(--dark-deep-2);color:var(--on-dark)}
+.geo-sl-page > .mp-co:has(> #collab) .geo-sl-collab h2,
+.geo-sl-page > .mp-co:has(> #collab) .geo-sl-collab .geo-sl-sub,
+.geo-sl-page > .mp-co:has(> #collab) .geo-sl-collab li{color:var(--on-dark)}
+.geo-sl-page > .mp-co:has(> #faq) .geo-sl-faq{color:var(--on-dark)}
+.geo-sl-page > .mp-co:has(> #faq) .geo-sl-faq h2,
+.geo-sl-page > .mp-co:has(> #faq) .geo-sl-faq summary{color:var(--on-dark-heading)}
+.geo-sl-page > .mp-co:has(> #faq) .geo-sl-faq details{background:var(--dark-surface);border-color:var(--border)}
+.geo-sl-page > .mp-co:has(> #faq) .geo-sl-faq details p{color:var(--on-dark-desc)}
 </style>
 
 </head>
@@ -2526,7 +2557,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
   </div>
 </header>
 <main><div class="mp-page" data-page="zw3d"><div class="mp-zw3d-page geo-sl-page">
-<section class="geo-sl-hero"><img class="geo-sl-interface" src="https://simlab-soft.com/help/uploads/images/gallery/2022-01/ozItransform.png" alt="" aria-hidden="true"><canvas class="geo-sl-particles" aria-hidden="true"></canvas><div class="mp-co">
+<section class="geo-sl-hero"><img class="geo-sl-interface" src="https://www.simlab-soft.com/Simlabimages/index-last/composer-new.png" alt="Interfaz de SimLab Composer con un ensamble 3D y sus herramientas de edición"><canvas class="geo-sl-particles" aria-hidden="true"></canvas><div class="mp-co">
 <nav class="mp-bc" aria-label="Ruta"><a href="index.html">Inicio</a> › Software › SimLab</nav>
 <p class="geo-sl-eyebrow">SimLab · Realidad virtual y visualización 3D</p>
 <h1>Lleva tus modelos 3D a la <span class="geo-sl-grad">realidad virtual</span></h1>
@@ -2851,8 +2882,8 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
   }
   mouse.x=x;mouse.y=y;mouse.active=true;
  }
- function move(e){const r=hero.getBoundingClientRect();setPointer(e.clientX-r.left,e.clientY-r.top)}
- function leave(){mouse.active=false}
+ function move(e){const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;setPointer(x,y);hero.style.setProperty('--parallax-x',((x/r.width)-.5)*-24+'px');hero.style.setProperty('--parallax-y',((y/r.height)-.5)*-18+'px')}
+ function leave(){mouse.active=false;hero.style.setProperty('--parallax-x','0px');hero.style.setProperty('--parallax-y','0px')}
  function draw(now){
   raf=requestAnimationFrame(draw);if(now-last<30)return;last=now;
   ctx.clearRect(0,0,w,h);const t=now*.001;
@@ -2911,7 +2942,7 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
   ctx.globalAlpha=1;
  }
  hero.addEventListener('pointermove',move,{passive:true});hero.addEventListener('pointerleave',leave,{passive:true});
- hero.addEventListener('touchmove',e=>{if(!e.touches.length)return;const r=hero.getBoundingClientRect();setPointer(e.touches[0].clientX-r.left,e.touches[0].clientY-r.top)},{passive:true});
+ hero.addEventListener('touchmove',e=>{if(!e.touches.length)return;const r=hero.getBoundingClientRect(),x=e.touches[0].clientX-r.left,y=e.touches[0].clientY-r.top;setPointer(x,y);hero.style.setProperty('--parallax-x',((x/r.width)-.5)*-18+'px');hero.style.setProperty('--parallax-y',((y/r.height)-.5)*-14+'px')},{passive:true});
  hero.addEventListener('touchend',leave,{passive:true});
  if('ResizeObserver'in window)new ResizeObserver(resize).observe(hero);else addEventListener('resize',resize,{passive:true});
  resize();raf=requestAnimationFrame(draw);
