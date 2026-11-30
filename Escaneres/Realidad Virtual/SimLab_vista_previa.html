@@ -2464,11 +2464,23 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-page #que-es .geo-sl-ar div{background:rgba(255,255,255,.96);border-color:var(--border-2);color:var(--foreground);box-shadow:0 12px 32px rgba(21,65,120,.06)}
 .geo-sl-page #que-es .geo-sl-ar div.on{background:linear-gradient(145deg,#FFFFFF 0%,var(--bg-azul-claro) 100%);border-color:var(--primary)}
 
-/* Comparación VR vs Composer: navy medio, más luminoso que el hero. */
-.geo-sl-page #diferencia::before{background:linear-gradient(125deg,#24466F 0%,#315B86 52%,#203F66 100%)}
-.geo-sl-page #diferencia{color:#F4F6F9}
-.geo-sl-page #diferencia h2{color:#F2F7FF}
-.geo-sl-page #diferencia .geo-sl-sub{color:#E0EBF7}
+/* Comparación VR vs Composer: variante oscura oficial Model Pro. */
+.geo-sl-page #diferencia::before{
+  background:
+    radial-gradient(60% 80% at 82% 22%,var(--glow-turquesa),transparent 60%),
+    radial-gradient(54% 66% at 0% 100%,var(--glow-azul),transparent 70%),
+    var(--grad-bg-dark);
+}
+.geo-sl-page #diferencia{color:var(--on-dark)}
+.geo-sl-page #diferencia h2{color:var(--on-dark-heading)}
+.geo-sl-page #diferencia .geo-sl-sub{color:var(--on-dark-desc)}
+.geo-sl-page #diferencia .geo-sl-highlight{
+  background-image:var(--grad-text-dark)!important;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+}
 .geo-sl-page #diferencia .geo-sl-pro{background:linear-gradient(145deg,#FFFFFF 0%,#F8FBFF 100%);border:1px solid var(--border-2);color:var(--foreground);box-shadow:0 14px 34px rgba(21,65,120,.07)}
 .geo-sl-page #diferencia .geo-sl-pro .for,.geo-sl-page #diferencia .geo-sl-pro li{color:var(--muted-foreground)}
 .geo-sl-page #diferencia .geo-sl-pro.vr{border-top:3px solid var(--simlab-purple)}
