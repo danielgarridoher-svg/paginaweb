@@ -2423,6 +2423,17 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
   radial-gradient(ellipse 60% 55% at 50% -25%,rgba(46,130,240,.18),transparent 75%),
   linear-gradient(118deg,#080D1B 0%,#10152B 46%,#211239 100%);
 }
+.geo-sl-interface{
+ position:absolute;z-index:1;right:clamp(18px,4.5vw,76px);top:50%;
+ width:min(49vw,690px);height:min(66%,430px);object-fit:cover;object-position:center;
+ transform:translateY(-50%) perspective(1200px) rotateY(-11deg) rotateX(2deg) scale(1.02);
+ border:1px solid rgba(210,220,255,.24);border-radius:22px;
+ opacity:.43;filter:saturate(.88) contrast(1.08);
+ box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 55px rgba(144,45,220,.18);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 9%,#000 28%,#000 82%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 9%,#000 28%,#000 82%,transparent 100%);
+ pointer-events:none;
+}
 .geo-sl-hero:before{
  content:"";position:absolute;z-index:0;inset:-35% -15%;pointer-events:none;opacity:.55;
  background:repeating-radial-gradient(ellipse at 74% 48%,transparent 0 46px,rgba(169,200,255,.075) 47px 48px,transparent 49px 88px);
@@ -2435,7 +2446,15 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
   linear-gradient(90deg,rgba(8,13,27,.25),transparent 62%),
   radial-gradient(ellipse at 78% 50%,transparent 0 26%,rgba(8,13,27,.08) 68%,rgba(8,13,27,.32) 100%);
 }
-.geo-sl-hero .mp-co{position:relative;z-index:3}
+.geo-sl-hero .mp-co{position:relative;z-index:4}
+.geo-sl-particles{z-index:2}
+@media(max-width:900px){
+ .geo-sl-interface{right:-8%;width:72%;height:52%;top:48%;opacity:.25;transform:translateY(-50%) perspective(1000px) rotateY(-8deg)}
+ .geo-sl-hero:after{background:linear-gradient(90deg,rgba(8,13,27,.48),rgba(8,13,27,.2)),radial-gradient(ellipse at 78% 50%,transparent 0 18%,rgba(8,13,27,.22) 72%,rgba(8,13,27,.42) 100%)}
+}
+@media(max-width:560px){
+ .geo-sl-interface{right:-28%;width:100%;height:42%;top:62%;opacity:.18;transform:translateY(-50%) rotateY(-5deg)}
+}
 .geo-sl-hero .mp-bc,.geo-sl-hero .mp-bc a{color:#D6E7F8}
 .geo-sl-hero .geo-sl-eyebrow{color:var(--simlab-yellow);text-shadow:0 0 22px rgba(255,199,44,.32)}
 .geo-sl-hero h1{color:#F7F8FC;text-shadow:0 5px 32px rgba(0,0,0,.24)}
@@ -2507,7 +2526,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
   </div>
 </header>
 <main><div class="mp-page" data-page="zw3d"><div class="mp-zw3d-page geo-sl-page">
-<section class="geo-sl-hero"><canvas class="geo-sl-particles" aria-hidden="true"></canvas><div class="mp-co">
+<section class="geo-sl-hero"><img class="geo-sl-interface" src="https://simlab-soft.com/help/uploads/images/gallery/2022-01/ozItransform.png" alt="" aria-hidden="true"><canvas class="geo-sl-particles" aria-hidden="true"></canvas><div class="mp-co">
 <nav class="mp-bc" aria-label="Ruta"><a href="index.html">Inicio</a> › Software › SimLab</nav>
 <p class="geo-sl-eyebrow">SimLab · Realidad virtual y visualización 3D</p>
 <h1>Lleva tus modelos 3D a la <span class="geo-sl-grad">realidad virtual</span></h1>
