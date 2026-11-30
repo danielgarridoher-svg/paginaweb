@@ -2443,7 +2443,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
  animation:geoSlOrbit 48s linear infinite;
 }
 .geo-sl-hero:after{
- content:"";position:absolute;z-index:3;inset:0;pointer-events:none;
+ content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
  background:
   linear-gradient(90deg,rgba(7,10,25,.58) 0%,rgba(13,14,35,.24) 55%,rgba(10,12,29,.38) 100%),
   radial-gradient(ellipse at 76% 48%,rgba(29,25,67,.08) 0%,rgba(10,13,30,.28) 62%,rgba(7,10,24,.62) 100%);
@@ -2482,7 +2482,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-hero .geo-sl-btn.alt{background:rgba(255,255,255,.055);border:1px solid rgba(220,230,255,.52);color:#F7F8FC;box-shadow:inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
 .geo-sl-particles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:1}
 /* Las estrellas y destellos deben quedar sobre las capas de atmósfera, no detrás del velo oscuro. */
-.geo-sl-hero .geo-sl-particles{z-index:3;opacity:1;mix-blend-mode:screen}
+.geo-sl-hero .geo-sl-particles{z-index:3!important;opacity:1!important;mix-blend-mode:screen;filter:brightness(1.35) saturate(1.25)}
 @keyframes geoSlOrbit{from{transform:rotate(-13deg) scale(1)}to{transform:rotate(347deg) scale(1)}}
 @media(hover:none){.geo-sl-hero:before{animation-duration:90s}}
 @media(prefers-reduced-motion:reduce){.geo-sl-particles{display:none}.geo-sl-hero:before{animation:none}.geo-sl-hero .geo-sl-btn{transition:none}}
