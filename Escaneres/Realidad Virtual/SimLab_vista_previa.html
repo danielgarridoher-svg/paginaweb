@@ -2514,148 +2514,129 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-hero .geo-sl-btn:hover{box-shadow:0 10px 34px rgba(0,184,189,.3),0 0 48px rgba(46,130,240,.2)}
 .geo-sl-hero .geo-sl-btn.alt{background:rgba(255,255,255,.055);border:1px solid rgba(220,230,255,.52);color:#F7F8FC}
 
-/* Alternancia cromática global: oscuro / claro / oscuro / claro.
-   Cada fondo ocupa el ancho completo de su sección, sin invadir las vecinas. */
-.geo-sl-page #que-es,
-.geo-sl-page #diferencia,
-.geo-sl-page #vr,
-.geo-sl-page #composer,
-.geo-sl-page #collab,
-.geo-sl-page #por-que,
-.geo-sl-page #faq,
-.geo-sl-page #contacto-simlab{
+/* Alternancia continua desde el hero: hero oscuro → claro → oscuro → claro.
+   Fondos a sangre independientes para evitar que una sección invada otra. */
+.geo-sl-page #que-es,.geo-sl-page #diferencia,.geo-sl-page #vr,.geo-sl-page #composer,
+.geo-sl-page #collab,.geo-sl-page #por-que,.geo-sl-page #faq,.geo-sl-page #contacto-simlab{
  position:relative;isolation:isolate
 }
-.geo-sl-page #que-es::before,
-.geo-sl-page #diferencia::before,
-.geo-sl-page #vr::before,
-.geo-sl-page #composer::before,
-.geo-sl-page #collab::before,
-.geo-sl-page #por-que::before,
-.geo-sl-page #faq::before,
-.geo-sl-page #contacto-simlab::before{
- content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;
- width:100vw;transform:translateX(-50%);pointer-events:none
+.geo-sl-page #que-es::before,.geo-sl-page #diferencia::before,.geo-sl-page #vr::before,
+.geo-sl-page #composer::before,.geo-sl-page #collab::before,.geo-sl-page #por-que::before,
+.geo-sl-page #faq::before,.geo-sl-page #contacto-simlab::before{
+ content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;
+ transform:translateX(-50%);pointer-events:none
+}
+.geo-sl-page #que-es .geo-sl-highlight,.geo-sl-page #diferencia .geo-sl-highlight,
+.geo-sl-page #vr .geo-sl-highlight,.geo-sl-page #composer .geo-sl-highlight,
+.geo-sl-page #collab .geo-sl-highlight,.geo-sl-page #por-que .geo-sl-highlight,
+.geo-sl-page #faq .geo-sl-highlight,.geo-sl-page #contacto-simlab .geo-sl-highlight{
+ background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent
 }
 
-/* 1. OSCURO — introducción: navy con luz turquesa/azul. */
-.geo-sl-page #que-es::before{
+/* 1. CLARO — explicación general; alterna con el hero oscuro. */
+.geo-sl-page #que-es::before{background:linear-gradient(125deg,#F1FFFF 0%,#DDF7F5 48%,#E8F1FF 100%)}
+.geo-sl-page #que-es{color:var(--foreground)}
+.geo-sl-page #que-es h2{color:var(--heading)}
+.geo-sl-page #que-es .geo-sl-highlight,.geo-sl-page #vr .geo-sl-highlight,
+.geo-sl-page #collab .geo-sl-highlight,.geo-sl-page #faq .geo-sl-highlight{
+ background:var(--grad-text-light)
+}
+.geo-sl-page #que-es .geo-sl-sub,.geo-sl-page #que-es .geo-sl-ar p{color:var(--muted-foreground)}
+.geo-sl-page #que-es .geo-sl-ar div{
+ background:rgba(255,255,255,.94);border-color:var(--border-2);color:var(--foreground);
+ box-shadow:0 12px 32px rgba(21,65,120,.07)
+}
+.geo-sl-page #que-es .geo-sl-ar div.on{background:linear-gradient(145deg,#FFFFFF 0%,#EAF3FF 100%);border-color:var(--primary)}
+
+/* 2. OSCURO — comparación VR/Composer; navy con reflejo turquesa. */
+.geo-sl-page #diferencia::before{
  background:radial-gradient(ellipse at 82% 8%,var(--glow-turquesa),transparent 48%),var(--grad-bg-dark)
 }
-.geo-sl-page #que-es{color:var(--on-dark)}
-.geo-sl-page #que-es h2{color:var(--on-dark-heading)}
-.geo-sl-page #que-es .geo-sl-sub,
-.geo-sl-page #que-es .geo-sl-ar p{color:var(--on-dark-desc)}
-.geo-sl-page #que-es .geo-sl-highlight,
-.geo-sl-page #diferencia .geo-sl-highlight,
-.geo-sl-page #vr .geo-sl-highlight,
-.geo-sl-page #composer .geo-sl-highlight,
-.geo-sl-page #collab .geo-sl-highlight,
-.geo-sl-page #por-que .geo-sl-highlight,
-.geo-sl-page #faq .geo-sl-highlight,
-.geo-sl-page #contacto-simlab .geo-sl-highlight{
- background:var(--grad-text-dark);background-clip:text;-webkit-background-clip:text;
- color:transparent;-webkit-text-fill-color:transparent
+.geo-sl-page #diferencia{color:var(--on-dark)}
+.geo-sl-page #diferencia h2{color:var(--on-dark-heading)}
+.geo-sl-page #diferencia .geo-sl-highlight,.geo-sl-page #composer .geo-sl-highlight,
+.geo-sl-page #por-que .geo-sl-highlight,.geo-sl-page #contacto-simlab .geo-sl-highlight{
+ background:var(--grad-text-dark)
 }
-.geo-sl-page #que-es .geo-sl-ar div{
- background:rgba(255,255,255,.97);border-color:rgba(255,255,255,.78);
- color:var(--foreground);box-shadow:0 12px 32px rgba(0,0,0,.18)
-}
-.geo-sl-page #que-es .geo-sl-ar div.on{
- background:linear-gradient(145deg,#FFFFFF 0%,#EAF3FF 100%);border-color:var(--primary)
-}
-
-/* 2. CLARO — comparación: turquesa desvanecido a azul. */
-.geo-sl-page #diferencia::before{
- background:linear-gradient(125deg,#F1FFFF 0%,#DDF7F5 48%,#E8F1FF 100%)
-}
-.geo-sl-page #diferencia{color:var(--foreground)}
-.geo-sl-page #diferencia h2{color:var(--heading)}
-.geo-sl-page #diferencia .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #diferencia .geo-sl-sub{color:var(--on-dark-desc)}
 .geo-sl-page #diferencia .geo-sl-pro{
  background:linear-gradient(145deg,#FFFFFF 0%,#F5F8FF 100%);
- border:1px solid var(--border-2);color:var(--foreground);
- box-shadow:0 14px 34px rgba(21,65,120,.09)
+ border:1px solid rgba(255,255,255,.78);color:var(--foreground);
+ box-shadow:0 14px 34px rgba(0,0,0,.22)
 }
-.geo-sl-page #diferencia .geo-sl-pro .for,
-.geo-sl-page #diferencia .geo-sl-pro li{color:var(--muted-foreground)}
+.geo-sl-page #diferencia .geo-sl-pro .for,.geo-sl-page #diferencia .geo-sl-pro li{color:#40546D}
 .geo-sl-page #diferencia .geo-sl-pro.vr{border-top:3px solid #902DDC}
 .geo-sl-page #diferencia .geo-sl-pro.cp{border-top:3px solid #FFC72C}
 .geo-sl-page #diferencia .geo-sl-pick div{
- background:rgba(255,255,255,.88);border:1px solid var(--border-2);
- color:var(--foreground);box-shadow:0 8px 24px rgba(21,65,120,.07)
+ background:rgba(16,33,58,.82);border:1px solid rgba(138,245,240,.24);
+ color:var(--on-dark-heading);box-shadow:0 8px 24px rgba(0,0,0,.18)
 }
-.geo-sl-page #diferencia .geo-sl-pick .v{color:#7B35B5}
-.geo-sl-page #diferencia .geo-sl-pick .c{color:#805A12}
+.geo-sl-page #diferencia .geo-sl-pick .v{color:#C99AFF}
+.geo-sl-page #diferencia .geo-sl-pick .c{color:#FFD76A}
 
-/* 3. OSCURO — SimLab VR: morado desvanecido a negro. */
-.geo-sl-page #vr::before{
- background:radial-gradient(ellipse at 82% 8%,rgba(144,45,220,.30),transparent 50%),linear-gradient(135deg,#241039 0%,#171025 54%,#080A10 100%)
-}
-.geo-sl-page #vr{color:var(--on-dark)}
-.geo-sl-page #vr h2{color:var(--on-dark-heading)}
-.geo-sl-page #vr .geo-sl-sub{color:var(--on-dark-desc)}
+/* 3. CLARO — SimLab VR; conserva acentos morados en detalles y tarjetas. */
+.geo-sl-page #vr::before{background:linear-gradient(125deg,#F8F4FF 0%,#F5F0FC 48%,#EAF1FF 100%)}
+.geo-sl-page #vr{color:var(--foreground)}
+.geo-sl-page #vr h2{color:var(--heading)}
+.geo-sl-page #vr .geo-sl-sub{color:var(--muted-foreground)}
 .geo-sl-page #vr .geo-sl-card{
- background:rgba(255,255,255,.97);border-color:rgba(255,255,255,.78);
- box-shadow:0 14px 38px rgba(0,0,0,.2)
+ background:rgba(255,255,255,.97);border-color:#DCC9F0;
+ box-shadow:0 14px 38px rgba(35,16,57,.09)
 }
 .geo-sl-page #vr .geo-sl-card h3{color:#2A1466}
 .geo-sl-page #vr .geo-sl-card p{color:var(--muted-foreground)}
 
-/* 4. CLARO — SimLab Composer: amarillo suave hacia blanco/azul. */
+/* 4. OSCURO — SimLab Composer; amarillo de marca hacia negro. */
 .geo-sl-page #composer::before{
- background:radial-gradient(ellipse at 18% 10%,rgba(255,199,44,.20),transparent 48%),linear-gradient(125deg,#FFF9E8 0%,#FFFDF6 48%,#EAF1FF 100%)
+ background:radial-gradient(ellipse at 18% 10%,rgba(255,199,44,.25),transparent 48%),linear-gradient(135deg,#48320B 0%,#21190D 48%,#080808 100%)
 }
-.geo-sl-page #composer{color:var(--foreground)}
-.geo-sl-page #composer h2{color:var(--heading)}
-.geo-sl-page #composer .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #composer{color:var(--on-dark)}
+.geo-sl-page #composer h2{color:var(--on-dark-heading)}
+.geo-sl-page #composer .geo-sl-sub{color:var(--on-dark-desc)}
 .geo-sl-page #composer .geo-sl-card{
- background:rgba(255,255,255,.97);border-color:var(--border-2);
- box-shadow:0 14px 38px rgba(21,65,120,.09)
+ background:rgba(255,255,255,.97);border-color:rgba(255,255,255,.78);
+ box-shadow:0 14px 38px rgba(0,0,0,.2)
 }
 .geo-sl-page #composer .geo-sl-card h3{color:#805A12}
 .geo-sl-page #composer .geo-sl-card p{color:var(--muted-foreground)}
 
-/* 5. OSCURO — VR Collaboration: navy/azul con acento turquesa. */
-.geo-sl-page #collab::before{
- background:radial-gradient(ellipse at 18% 12%,rgba(0,184,189,.20),transparent 50%),linear-gradient(125deg,#0C1422 0%,#102B43 52%,#0E1B33 100%)
-}
-.geo-sl-page #collab{background:transparent;border-color:transparent;color:var(--on-dark);box-shadow:none}
-.geo-sl-page #collab h2{color:var(--on-dark-heading)}
-.geo-sl-page #collab .geo-sl-sub,
-.geo-sl-page #collab li{color:var(--on-dark-desc)}
+/* 5. CLARO — VR Collaboration; fondo turquesa/azul. */
+.geo-sl-page #collab::before{background:linear-gradient(125deg,#F1FFFF 0%,#DDF7F5 52%,#E8F1FF 100%)}
+.geo-sl-page #collab{background:transparent;border-color:transparent;color:var(--foreground);box-shadow:none}
+.geo-sl-page #collab h2{color:var(--heading)}
+.geo-sl-page #collab .geo-sl-sub,.geo-sl-page #collab li{color:var(--muted-foreground)}
 
-/* 6. CLARO — razones para elegir Model Pro: turquesa a azul. */
+/* 6. OSCURO — razones para elegir Model Pro; navy/azul con luz turquesa. */
 .geo-sl-page #por-que::before{
- background:linear-gradient(125deg,#F5FFFF 0%,#E6F7F8 48%,#EAF1FF 100%)
+ background:radial-gradient(ellipse at 18% 10%,rgba(0,184,189,.18),transparent 50%),var(--grad-bg-dark)
 }
-.geo-sl-page #por-que{color:var(--foreground)}
-.geo-sl-page #por-que h2{color:var(--heading)}
-.geo-sl-page #por-que .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #por-que{color:var(--on-dark)}
+.geo-sl-page #por-que h2{color:var(--on-dark-heading)}
+.geo-sl-page #por-que .geo-sl-sub{color:var(--on-dark-desc)}
 .geo-sl-page #por-que .geo-sl-why div{
- background:rgba(255,255,255,.94);border:1px solid var(--border-2);
- box-shadow:0 10px 28px rgba(21,65,120,.07)
+ background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.78);
+ box-shadow:0 10px 28px rgba(0,0,0,.18)
 }
 .geo-sl-page #por-que .geo-sl-why b{color:var(--heading)}
 .geo-sl-page #por-que .geo-sl-why span{color:var(--muted-foreground)}
 
-/* 7. OSCURO — FAQ: amarillo SimLab desvanecido a negro. */
+/* 7. CLARO — preguntas frecuentes; amarillo suave, texto navy. */
 .geo-sl-page #faq::before{
- background:radial-gradient(ellipse at 82% 8%,rgba(255,199,44,.20),transparent 48%),linear-gradient(135deg,#38290D 0%,#17130B 52%,#080808 100%)
+ background:radial-gradient(ellipse at 82% 8%,rgba(255,199,44,.17),transparent 48%),linear-gradient(125deg,#FFF9E8 0%,#FFFDF6 52%,#EAF1FF 100%)
 }
-.geo-sl-page #faq{color:var(--on-dark)}
-.geo-sl-page #faq h2{color:var(--on-dark-heading)}
-.geo-sl-page #faq summary{color:#FFF4D2}
-.geo-sl-page #faq details{background:rgba(18,17,14,.88);border-color:rgba(255,199,44,.24)}
-.geo-sl-page #faq details p{color:#E7DFCD}
+.geo-sl-page #faq{color:var(--foreground)}
+.geo-sl-page #faq h2{color:var(--heading)}
+.geo-sl-page #faq summary{color:#674A0B}
+.geo-sl-page #faq details{background:rgba(255,255,255,.94);border-color:rgba(149,89,0,.20)}
+.geo-sl-page #faq details p{color:var(--muted-foreground)}
 
-/* 8. CLARO — contacto: cierre luminoso turquesa/azul; formulario blanco. */
+/* 8. OSCURO — cierre/contacto; navy con reflejo turquesa y formulario blanco. */
 .geo-sl-page #contacto-simlab::before{
- background:linear-gradient(125deg,#F1FFFF 0%,#E2F8F6 48%,#E8F1FF 100%)
+ background:radial-gradient(ellipse at 15% 10%,rgba(0,184,189,.24),transparent 52%),linear-gradient(125deg,#0D5260 0%,#102B43 48%,#0C1422 100%)
 }
-.geo-sl-page #contacto-simlab{color:var(--foreground)}
-.geo-sl-page #contacto-simlab h2{color:var(--heading)}
-.geo-sl-page #contacto-simlab .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #contacto-simlab{color:var(--on-dark)}
+.geo-sl-page #contacto-simlab h2{color:var(--on-dark-heading)}
+.geo-sl-page #contacto-simlab .geo-sl-sub{color:var(--on-dark-desc)}
 .geo-sl-page #contacto-simlab .geo-sl-formbox{background:#FFFFFF;color:var(--foreground);border-color:var(--border-2)}
 .geo-sl-page #contacto-simlab .geo-sl-formbox h2{color:var(--heading)}
 .geo-sl-page #contacto-simlab .geo-sl-formbox p{color:var(--muted-foreground)}
