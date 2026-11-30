@@ -2517,14 +2517,13 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 /* Navegación flotante contextual SimLab */
 .geo-sl-nav{display:none!important}
 .geo-sl-floatnav{position:fixed;left:22px;bottom:22px;z-index:10050;font-family:inherit}
-.geo-sl-float-toggle{display:flex;align-items:center;gap:10px;min-width:74px;min-height:68px;padding:9px 13px;border:1px solid rgba(255,255,255,.24);border-radius:20px;background:linear-gradient(135deg,rgba(14,27,51,.96),rgba(30,35,75,.94));box-shadow:0 12px 38px rgba(7,13,29,.32),0 0 24px rgba(144,45,220,.2);backdrop-filter:blur(16px);cursor:pointer;color:#fff;transition:transform .25s,box-shadow .25s}
+.geo-sl-float-toggle{display:flex;align-items:center;gap:10px;min-width:74px;min-height:62px;padding:9px 14px;border:1px solid rgba(210,225,255,.34);border-radius:18px;background:linear-gradient(125deg,rgba(20,39,69,.58),rgba(54,43,91,.42));box-shadow:0 10px 32px rgba(7,13,29,.18),0 0 22px rgba(144,45,220,.12);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);cursor:pointer;color:#fff;transition:transform .25s,box-shadow .25s,border-color .25s}
 .geo-sl-float-toggle:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(7,13,29,.4),0 0 30px rgba(144,45,220,.32)}
 .geo-sl-float-logo{display:block;width:46px;height:46px;object-fit:contain;border-radius:12px}
 .geo-sl-float-composer{display:none;align-items:center;gap:7px;white-space:nowrap;color:#fff;font-size:13px;line-height:1.05;text-align:left}
 .geo-sl-float-composer i{display:block;width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,#FFC72C 0 48%,#902DDC 49% 100%);box-shadow:0 0 18px rgba(144,45,220,.35)}
 .geo-sl-float-composer b{font-size:13px}.geo-sl-float-composer small{display:block;font-size:9px;letter-spacing:.16em;color:#FFC72C}
-.geo-sl-float-chevron{font-size:19px;line-height:1;color:#FFC72C;transition:transform .25s}
-.geo-sl-floatnav.is-open .geo-sl-float-chevron{transform:rotate(180deg)}
+.geo-sl-current-title{max-width:172px;color:#F5F8FF;font-size:12px;font-weight:700;line-height:1.25;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .geo-sl-float-panel{position:absolute;left:0;bottom:calc(100% + 12px);display:flex;flex-direction:column;gap:3px;width:236px;padding:12px;border:1px solid rgba(178,195,235,.22);border-radius:17px;background:rgba(12,20,34,.96);box-shadow:0 18px 50px rgba(5,10,22,.38),0 0 28px rgba(144,45,220,.16);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(9px) scale(.98);transform-origin:bottom left;transition:opacity .22s,transform .22s,visibility .22s}
 .geo-sl-floatnav.is-open .geo-sl-float-panel{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 .geo-sl-float-label{margin:2px 8px 7px;color:#FFC72C;font-size:10px;font-weight:800;letter-spacing:.15em}
@@ -2532,8 +2531,9 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-float-panel a:hover,.geo-sl-float-panel a.is-active{background:rgba(144,45,220,.2);color:#FFE08A}
 .geo-sl-floatnav.is-composer .vr-logo{display:none}.geo-sl-floatnav.is-composer .geo-sl-float-composer{display:flex}
 .geo-sl-floatnav.is-composer .geo-sl-float-label{color:#FFC72C}.geo-sl-floatnav.is-composer .composer-only{display:block}
+.geo-sl-floatnav.is-composer .geo-sl-float-toggle{background:linear-gradient(125deg,rgba(40,34,72,.56),rgba(91,57,118,.40));border-color:rgba(255,199,44,.38)}
 @media(max-width:560px){.geo-sl-floatnav{left:13px;bottom:calc(13px + env(safe-area-inset-bottom))}.geo-sl-float-toggle{min-height:60px;padding:7px 10px;border-radius:17px}.geo-sl-float-logo{width:42px;height:42px}.geo-sl-float-panel{width:220px}}
-@media(prefers-reduced-motion:reduce){.geo-sl-float-toggle,.geo-sl-float-panel,.geo-sl-float-chevron{transition:none}}
+@media(prefers-reduced-motion:reduce){.geo-sl-float-toggle,.geo-sl-float-panel,.geo-sl-current-title{transition:none}}
 </style>
 </head>
 <body><div class="mp-wrap">
@@ -2600,7 +2600,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
  <button class="geo-sl-float-toggle" type="button" aria-expanded="false" aria-controls="geoSlFloatPanel" aria-label="Abrir navegación SimLab">
   <img class="geo-sl-float-logo vr-logo" src="https://www.simlab-soft.com/Simlabimages/index-last/vr-studio-small.png" alt="SimLab VR Studio">
   <span class="geo-sl-float-composer" aria-hidden="true"><i></i><b>SimLab</b><small>COMPOSER</small></span>
-  <span class="geo-sl-float-chevron" aria-hidden="true">⌃</span>
+  <span class="geo-sl-current-title" aria-live="polite">Qué es SimLab</span>
  </button>
  <nav class="geo-sl-float-panel" id="geoSlFloatPanel" aria-label="Navegación de secciones SimLab">
   <p class="geo-sl-float-label">SIMLAB VR STUDIO</p>
@@ -2993,16 +2993,37 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
 <script>
 (function(){
  const nav=document.getElementById('geoSlFloatNav');if(!nav)return;
- const toggle=nav.querySelector('.geo-sl-float-toggle'),panel=nav.querySelector('.geo-sl-float-panel'),label=nav.querySelector('.geo-sl-float-label');
+ const toggle=nav.querySelector('.geo-sl-float-toggle'),panel=nav.querySelector('.geo-sl-float-panel'),label=nav.querySelector('.geo-sl-float-label'),current=nav.querySelector('.geo-sl-current-title');
  const links=[...panel.querySelectorAll('a')];
+ const sections=[
+  ['que-es','Qué es SimLab'],['diferencia','VR vs Composer'],['vr','SimLab VR'],['composer','SimLab Composer'],
+  ['collab','VR Collaboration'],['por-que','Por qué Model Pro'],['faq','Preguntas'],['contacto-simlab','Contacto']
+ ];
  function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar navegación SimLab':'Abrir navegación SimLab')}
  toggle.addEventListener('click',()=>setOpen(!nav.classList.contains('is-open')));
- links.forEach(a=>a.addEventListener('click',()=>{setOpen(false);links.forEach(x=>x.classList.toggle('is-active',x===a))}));
+ links.forEach(a=>a.addEventListener('click',()=>setOpen(false)));
  document.addEventListener('click',e=>{if(!nav.contains(e.target))setOpen(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
- const vr=document.getElementById('vr'),composer=document.getElementById('composer');
- function mode(name){const cp=name==='composer';nav.classList.toggle('is-composer',cp);label.textContent=cp?'SIMLAB COMPOSER':'SIMLAB VR STUDIO';links.forEach(a=>{a.style.display=cp&&a.getAttribute('href')==='#vr'?'none':''});}
- if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)mode(e.target===composer?'composer':'vr')})},{rootMargin:'-28% 0px -58% 0px',threshold:0});if(vr)io.observe(vr);if(composer)io.observe(composer)}
+ function setActive(id){
+  const index=sections.findIndex(item=>item[0]===id);if(index<0)return;
+  const composerMode=index>=3;
+  nav.classList.toggle('is-composer',composerMode);
+  label.textContent=composerMode?'SIMLAB COMPOSER':'SIMLAB VR STUDIO';
+  current.textContent=sections[index][1];
+  current.title=sections[index][1];
+  links.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')==='#'+id));
+ }
+ const targets=sections.map(([id])=>document.getElementById(id)).filter(Boolean);
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+   if(visible.length)setActive(visible[0].target.id);
+  },{rootMargin:'-22% 0px -62% 0px',threshold:[0,.1,.25,.5]});
+  targets.forEach(el=>observer.observe(el));
+ }else{
+  let ticking=false;addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{let active=targets[0];targets.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.45)active=el});if(active)setActive(active.id);ticking=false})},{passive:true});
+ }
+ setActive('que-es');
 })();
 </script>
 </body></html>
