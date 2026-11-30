@@ -2412,7 +2412,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 <style id="simlab-visual-refresh">
 /* SimLab x Model Pro — integración cromática con la página principal.
    Se conserva estructura, contenido, partículas, parallax y animaciones. */
-:root{--simlab-purple:#902DDC;--simlab-yellow:#FFC72C}
+:root{--simlab-purple:var(--vr);--simlab-yellow:var(--cp)}
 .geo-sl-hero{min-height:620px;position:relative;isolation:isolate;overflow:hidden;color:var(--on-dark);
  background:
   radial-gradient(ellipse 72% 88% at 78% 48%,var(--glow-azul),transparent 72%),
@@ -2513,6 +2513,58 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-page #faq details{background:rgba(255,255,255,.96);border-color:var(--border)}
 .geo-sl-page #faq details p{color:var(--muted-foreground)}
 
+/* Identidad de producto: morado exclusivo para VR Studio y amarillo para Composer. */
+.geo-sl-page #diferencia .geo-sl-pro.vr h3{color:var(--vrdk)}
+.geo-sl-page #diferencia .geo-sl-pro.cp h3{color:var(--cptx)}
+.geo-sl-page #diferencia .geo-sl-highlight:first-child{background-image:linear-gradient(100deg,#6D3FD1 0%,#9A6AE8 100%)}
+.geo-sl-page #diferencia .geo-sl-highlight:nth-of-type(2){background-image:linear-gradient(100deg,#B87800 0%,#E8A100 100%)}
+
+/* VR Studio: morado SimLab en iconografía, pasos, ediciones y comparativa. */
+.geo-sl-page #vr::before{background:linear-gradient(135deg,#FFFFFF 0%,#F8F6FF 58%,#F1EBFF 100%)}
+.geo-sl-page #vr .geo-sl-prodhead{border-left-color:var(--vr)}
+.geo-sl-page #vr .geo-sl-prodhead .geo-sl-ico,
+.geo-sl-page #vr .geo-sl-card .geo-sl-ico{color:var(--vr)!important}
+.geo-sl-page #vr .geo-sl-card{border-color:rgba(109,63,209,.22);background:linear-gradient(145deg,#FFFFFF 0%,#FEFDFF 100%)}
+.geo-sl-page #vr .geo-sl-card:hover{border-color:rgba(109,63,209,.48);box-shadow:0 16px 40px rgba(109,63,209,.11)}
+.geo-sl-page #vr .geo-sl-step{background:linear-gradient(145deg,#FFFFFF 0%,var(--vrbg) 100%);border:1px solid rgba(109,63,209,.13)}
+.geo-sl-page #vr .geo-sl-step i{background:linear-gradient(135deg,#6D3FD1,#8B5CE5);box-shadow:0 5px 16px rgba(109,63,209,.22)}
+.geo-sl-page #vr .geo-sl-chip{background:var(--vrbg);color:var(--vrdk);border:1px solid rgba(109,63,209,.16)}
+.geo-sl-page #vr .geo-sl-ed{border-color:rgba(109,63,209,.22)}
+.geo-sl-page #vr .geo-sl-ed.top{border-color:var(--vr);background:linear-gradient(145deg,#F3EEFF,#FFFFFF 90%);box-shadow:0 10px 28px rgba(109,63,209,.10)}
+.geo-sl-page #vr .geo-sl-ed.top h3{color:var(--vrdk)}
+.geo-sl-page #vr .geo-sl-cmph{color:var(--vrdk)}
+.geo-sl-page #vr .geo-sl-cmp{border-color:rgba(109,63,209,.24)}
+.geo-sl-page #vr .geo-sl-cmp summary,.geo-sl-page #vr .geo-sl-more{color:var(--vrdk)}
+.geo-sl-page #vr .geo-sl-tbw{border-color:rgba(109,63,209,.18)}
+.geo-sl-page #vr .geo-sl-tb thead th{background:#F3EEFF}
+.geo-sl-page #vr .geo-sl-tb tr.g th{background:#EAE1FF;color:#4D2A9C}
+.geo-sl-page #vr .geo-sl-more{background:#F8F5FF;border-color:rgba(109,63,209,.18)}
+.geo-sl-page #vr .geo-sl-ph{border-color:#C8B6F0;background:#FBF9FF;color:#59418B}
+
+/* Composer: amarillo SimLab reservado a su propia sección y elementos. */
+.geo-sl-page #composer::before{background:linear-gradient(135deg,#FFFFFF 0%,#FFFCF2 58%,#FFF6DC 100%)}
+.geo-sl-page #composer .geo-sl-prodhead{border-left-color:var(--cp)}
+.geo-sl-page #composer .geo-sl-prodhead .geo-sl-ico,
+.geo-sl-page #composer .geo-sl-card .geo-sl-ico{color:var(--cptx)!important}
+.geo-sl-page #composer .geo-sl-card{border-color:rgba(232,161,0,.26);background:linear-gradient(145deg,#FFFFFF 0%,#FFFEFA 100%)}
+.geo-sl-page #composer .geo-sl-card:hover{border-color:rgba(232,161,0,.52);box-shadow:0 16px 40px rgba(184,120,0,.10)}
+.geo-sl-page #composer .geo-sl-step{background:linear-gradient(145deg,#FFFFFF 0%,var(--cpbg) 100%);border:1px solid rgba(232,161,0,.18)}
+.geo-sl-page #composer .geo-sl-step i{background:linear-gradient(135deg,#E8A100,#FFC72C);color:#2B1D00;box-shadow:0 5px 16px rgba(184,120,0,.18)}
+.geo-sl-page #composer .geo-sl-chip{background:var(--cpbg);color:var(--cptx);border:1px solid rgba(232,161,0,.2)}
+.geo-sl-page #composer .geo-sl-ed{border-color:rgba(232,161,0,.28)}
+.geo-sl-page #composer .geo-sl-ed.top{border-color:var(--cp);background:linear-gradient(145deg,#FFF6DC,#FFFFFF 90%);box-shadow:0 10px 28px rgba(184,120,0,.09)}
+.geo-sl-page #composer .geo-sl-ed.top h3{color:var(--cptx)}
+.geo-sl-page #composer .geo-sl-cmph{color:var(--cptx)}
+.geo-sl-page #composer .geo-sl-cmp{border-color:rgba(232,161,0,.30)}
+.geo-sl-page #composer .geo-sl-cmp summary,.geo-sl-page #composer .geo-sl-more{color:var(--cptx)}
+.geo-sl-page #composer .geo-sl-tbw{border-color:rgba(232,161,0,.22)}
+.geo-sl-page #composer .geo-sl-tb thead th{background:#FFF9E8}
+.geo-sl-page #composer .geo-sl-tb tr.g th{background:#FFF0C2;color:#805300}
+.geo-sl-page #composer .geo-sl-more{background:#FFFCF2;border-color:rgba(232,161,0,.22)}
+.geo-sl-page #composer .geo-sl-ph{border-color:#EBCF85;background:#FFFCF2;color:#8A6A1A}
+.geo-sl-page #composer .geo-sl-highlight{background-image:linear-gradient(100deg,#B87800 0%,#E8A100 58%,#F3C64E 100%)}
+.geo-sl-page #vr .geo-sl-highlight{background-image:linear-gradient(100deg,#6D3FD1 0%,#8B5CE5 58%,#B59AF2 100%)}
+
 /* Contacto: cierre navy, conectado con el lenguaje visual Model Pro. */
 .geo-sl-page #contacto-simlab::before{background:radial-gradient(ellipse at 15% 10%,rgba(0,184,189,.13),transparent 52%),linear-gradient(125deg,#102C50 0%,#123B70 58%,#17477D 100%)}
 .geo-sl-page #contacto-simlab{color:var(--on-dark)}
@@ -2540,7 +2592,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-float-toggle:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(7,13,29,.4),0 0 30px rgba(144,45,220,.32)}
 .geo-sl-float-logo{display:block;width:46px;height:46px;object-fit:contain;border-radius:12px}
 .geo-sl-float-composer{display:none;align-items:center;gap:7px;white-space:nowrap;color:#fff;font-size:13px;line-height:1.05;text-align:left}
-.geo-sl-float-composer i{display:block;width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,#FFC72C 0 48%,#902DDC 49% 100%);box-shadow:0 0 18px rgba(144,45,220,.35)}
+.geo-sl-float-composer i{display:block;width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,#E8A100 0%,#FFC72C 100%);box-shadow:0 0 18px rgba(232,161,0,.28)}
 .geo-sl-float-composer b{font-size:13px}.geo-sl-float-composer small{display:block;font-size:9px;letter-spacing:.16em;color:#FFC72C}
 .geo-sl-current-title{max-width:172px;color:#F5F8FF;font-size:12px;font-weight:700;line-height:1.25;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .geo-sl-float-panel{position:absolute;left:0;bottom:calc(100% + 12px);display:flex;flex-direction:column;gap:3px;width:236px;padding:12px;border:1px solid rgba(178,195,235,.22);border-radius:17px;background:rgba(12,20,34,.96);box-shadow:0 18px 50px rgba(5,10,22,.38),0 0 28px rgba(144,45,220,.16);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(9px) scale(.98);transform-origin:bottom left;transition:opacity .22s,transform .22s,visibility .22s}
