@@ -2410,236 +2410,128 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 </style>
 
 <style id="simlab-visual-refresh">
-/* SimLab x Model Pro — umbral inmersivo */
-:root{--simlab-purple:#902DDC;--simlab-yellow:#FFC72C;--simlab-ink:#20202A}
-.geo-sl-hero{min-height:620px}
-.geo-sl-hero .mp-co{min-height:620px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:92px;padding-bottom:88px}
-@media(max-width:700px){.geo-sl-hero,.geo-sl-hero .mp-co{min-height:590px}.geo-sl-hero .mp-co{padding-top:76px;padding-bottom:70px}}
-.geo-sl-hero{
- position:relative;isolation:isolate;overflow:hidden;color:var(--on-dark);
+/* SimLab x Model Pro — integración cromática con la página principal.
+   Se conserva estructura, contenido, partículas, parallax y animaciones. */
+:root{--simlab-purple:#902DDC;--simlab-yellow:#FFC72C}
+.geo-sl-hero{min-height:620px;position:relative;isolation:isolate;overflow:hidden;color:var(--on-dark);
  background:
-  radial-gradient(ellipse 72% 88% at 78% 48%,rgba(46,130,240,.22),transparent 72%),
-  radial-gradient(ellipse 48% 66% at 16% 100%,rgba(144,45,220,.24),transparent 72%),
-  radial-gradient(ellipse 60% 62% at 52% -18%,rgba(72,54,150,.24),transparent 75%),
-  linear-gradient(125deg,#080D1B 0%,#10142D 44%,#171333 72%,#0C1422 100%);
-}
+  radial-gradient(ellipse 72% 88% at 78% 48%,var(--glow-azul),transparent 72%),
+  radial-gradient(ellipse 48% 66% at 16% 100%,rgba(144,45,220,.12),transparent 72%),
+  radial-gradient(ellipse 60% 62% at 52% -18%,var(--glow-turquesa),transparent 75%),
+  var(--grad-bg-dark)}
+.geo-sl-hero .mp-co{min-height:620px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:92px;padding-bottom:88px;position:relative;z-index:4}
+@media(max-width:700px){.geo-sl-hero,.geo-sl-hero .mp-co{min-height:590px}.geo-sl-hero .mp-co{padding-top:76px;padding-bottom:70px}}
 @keyframes geoSlImageDrift{
  from{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-7deg) rotateX(1deg) scale(1.07)}
  to{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-7deg) rotateX(1deg) scale(1.00)}
 }
-.geo-sl-interface{
- position:absolute;z-index:0;right:clamp(8px,3vw,48px);top:50%;
- width:min(68vw,900px);height:auto;max-height:94%;object-fit:contain;object-position:center;
- transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-7deg) rotateX(1deg) scale(1.055);
- border:1px solid rgba(190,220,255,.22);border-radius:20px;
- opacity:.52;filter:saturate(1.08) contrast(1.08) brightness(.88);
- box-shadow:0 26px 85px rgba(0,0,0,.34),0 0 64px rgba(46,130,240,.22),0 0 42px rgba(144,45,220,.20);
- pointer-events:none;will-change:transform;animation:geoSlImageDrift 24s ease-in-out infinite alternate;
-}
-.geo-sl-hero:before{
- content:"";position:absolute;z-index:1;inset:-35% -15%;pointer-events:none;opacity:.55;
- background:repeating-radial-gradient(ellipse at 74% 48%,transparent 0 46px,rgba(169,200,255,.075) 47px 48px,transparent 49px 88px);
- transform:rotate(-13deg);mask-image:linear-gradient(90deg,transparent,#000 38%,#000 85%,transparent);
- animation:geoSlOrbit 48s linear infinite;
-}
-.geo-sl-hero:after{
- content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
- background:
-  linear-gradient(90deg,rgba(7,10,25,.58) 0%,rgba(13,14,35,.24) 55%,rgba(10,12,29,.38) 100%),
-  radial-gradient(ellipse at 76% 48%,rgba(29,25,67,.08) 0%,rgba(10,13,30,.28) 62%,rgba(7,10,24,.62) 100%);
-}
-.geo-sl-hero .mp-co{position:relative;z-index:4}
+.geo-sl-interface{position:absolute;z-index:0;right:clamp(8px,3vw,48px);top:50%;width:min(68vw,900px);height:auto;max-height:94%;object-fit:contain;object-position:center;transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-7deg) rotateX(1deg) scale(1.055);border:1px solid rgba(190,220,255,.22);border-radius:20px;opacity:.52;filter:saturate(1.08) contrast(1.08) brightness(.88);box-shadow:0 26px 85px rgba(0,0,0,.34),0 0 64px rgba(46,130,240,.18),0 0 42px rgba(144,45,220,.12);pointer-events:none;will-change:transform;animation:geoSlImageDrift 24s ease-in-out infinite alternate}
+.geo-sl-hero:before{content:"";position:absolute;z-index:1;inset:-35% -15%;pointer-events:none;opacity:.55;background:repeating-radial-gradient(ellipse at 74% 48%,transparent 0 46px,rgba(169,200,255,.075) 47px 48px,transparent 49px 88px);transform:rotate(-13deg);mask-image:linear-gradient(90deg,transparent,#000 38%,#000 85%,transparent);animation:geoSlOrbit 48s linear infinite}
+.geo-sl-hero:after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,10,25,.58) 0%,rgba(13,14,35,.24) 55%,rgba(10,12,29,.38) 100%),radial-gradient(ellipse at 76% 48%,rgba(29,25,67,.08) 0%,rgba(10,13,30,.28) 62%,rgba(7,10,24,.62) 100%)}
 .geo-sl-hero .mp-co>*:not(.mp-bc){max-width:min(58%,680px)}
 .geo-sl-hero .mp-bc,.geo-sl-hero .geo-sl-badges,.geo-sl-hero .geo-sl-btns{position:relative;z-index:4}
-.geo-sl-particles{z-index:2}
-@media(max-width:900px){
- .geo-sl-hero .mp-co>*:not(.mp-bc){max-width:100%}
- .geo-sl-interface{right:-2%;width:78%;max-height:82%;top:50%;opacity:.38}
- .geo-sl-hero:after{background:linear-gradient(90deg,rgba(8,10,27,.58),rgba(13,14,35,.34)),radial-gradient(ellipse at 78% 50%,transparent 0 18%,rgba(8,13,27,.34) 72%,rgba(8,13,27,.58) 100%)}
-}
-@media(max-width:560px){
- .geo-sl-hero .mp-co>*:not(.mp-bc){max-width:100%}
- .geo-sl-interface{right:-12%;width:112%;max-height:58%;top:67%;opacity:.3}
- @keyframes geoSlImageDrift{
-  from{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) rotateY(-4deg) scale(1.035)}
-  to{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) rotateY(-4deg) scale(1.005)}
- }
-}
-@media(prefers-reduced-motion:reduce){.geo-sl-interface{animation:none;transform:translate3d(0,-50%,0) perspective(1200px) rotateY(-7deg) scale(1.02)}}
-.geo-sl-hero .mp-bc,.geo-sl-hero .mp-bc a{color:#D6E7F8}
-.geo-sl-hero .geo-sl-eyebrow{color:var(--simlab-yellow);text-shadow:0 0 22px rgba(255,199,44,.32)}
-.geo-sl-hero h1{color:#F7F8FC;text-shadow:0 5px 32px rgba(0,0,0,.24)}
-.geo-sl-hero .geo-sl-grad{
- background:linear-gradient(100deg,#FFE58A 0%,var(--simlab-yellow) 24%,#E6B7FF 60%,#B96BFA 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 0 22px rgba(144,45,220,.28))
-}
-.geo-sl-hero p.lead{color:#E0E7F5;text-shadow:0 2px 18px rgba(0,0,0,.22)}
-.geo-sl-hero .geo-sl-badge{background:rgba(255,255,255,.075);border-color:rgba(210,220,255,.22);color:#F7F8FC;backdrop-filter:blur(12px);box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 28px rgba(0,0,0,.12)}
-.geo-sl-hero .geo-sl-badge b{color:var(--simlab-yellow);text-shadow:0 0 12px rgba(255,199,44,.55)}
-.geo-sl-hero .geo-sl-btn{background:linear-gradient(105deg,#FFD65C,var(--simlab-yellow) 55%,#FFE99C);color:#21172D;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 8px 28px rgba(255,199,44,.22),0 0 42px rgba(255,199,44,.12);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
-.geo-sl-hero .geo-sl-btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 10px 34px rgba(255,199,44,.3),0 0 48px rgba(255,199,44,.2)}
-.geo-sl-hero .geo-sl-btn.alt{background:rgba(255,255,255,.055);border:1px solid rgba(220,230,255,.52);color:#F7F8FC;box-shadow:inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
-.geo-sl-particles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:1}
-/* Las estrellas y destellos deben quedar sobre las capas de atmósfera, no detrás del velo oscuro. */
-.geo-sl-hero .geo-sl-particles{z-index:3!important;opacity:1!important;mix-blend-mode:screen;filter:brightness(1.35) saturate(1.25)}
-@keyframes geoSlOrbit{from{transform:rotate(-13deg) scale(1)}to{transform:rotate(347deg) scale(1)}}
+.geo-sl-hero .mp-bc,.geo-sl-hero .mp-bc a{color:var(--on-dark-desc)}
+.geo-sl-hero .geo-sl-eyebrow{color:var(--teal-light);text-shadow:0 0 22px rgba(0,184,189,.22)}
+.geo-sl-hero h1{color:var(--on-dark-heading);text-shadow:0 5px 32px rgba(0,0,0,.24)}
+.geo-sl-hero .geo-sl-grad{background:var(--grad-text-dark);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(46,130,240,.18))}
+.geo-sl-hero p.lead{color:var(--on-dark-desc);text-shadow:0 2px 18px rgba(0,0,0,.22)}
+.geo-sl-hero .geo-sl-badge{background:rgba(255,255,255,.075);border-color:rgba(210,220,255,.22);color:var(--on-dark-heading);backdrop-filter:blur(12px);box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 28px rgba(0,0,0,.12)}
+.geo-sl-hero .geo-sl-badge b{color:var(--simlab-yellow);text-shadow:0 0 12px rgba(255,199,44,.35)}
+.geo-sl-hero .geo-sl-btn{background:var(--grad-btn-dark);color:#fff;box-shadow:var(--btn-shadow);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.geo-sl-hero .geo-sl-btn:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:var(--btn-shadow-hover)}
+.geo-sl-hero .geo-sl-btn.alt{background:rgba(255,255,255,.055);border:1px solid rgba(220,230,255,.52);color:var(--on-dark-heading);box-shadow:inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.geo-sl-particles{position:absolute;inset:0;width:100%;height:100%;z-index:3!important;pointer-events:none;opacity:1!important;mix-blend-mode:screen;filter:brightness(1.2) saturate(1.12)}
+@media(max-width:900px){.geo-sl-hero .mp-co>*:not(.mp-bc){max-width:100%}.geo-sl-interface{right:-2%;width:78%;max-height:82%;top:50%;opacity:.38}.geo-sl-hero:after{background:linear-gradient(90deg,rgba(8,10,27,.58),rgba(13,14,35,.34)),radial-gradient(ellipse at 78% 50%,transparent 0 18%,rgba(8,13,27,.34) 72%,rgba(8,13,27,.58) 100%)}}
+@media(max-width:560px){.geo-sl-hero .mp-co>*:not(.mp-bc){max-width:100%}.geo-sl-interface{right:-12%;width:112%;max-height:58%;top:67%;opacity:.3}@keyframes geoSlImageDrift{from{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) rotateY(-4deg) scale(1.035)}to{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) rotateY(-4deg) scale(1.005)}}}
+@media(prefers-reduced-motion:reduce){.geo-sl-interface{animation:none;transform:translate3d(0,-50%,0) perspective(1200px) rotateY(-7deg) scale(1.02)}.geo-sl-particles{display:none}.geo-sl-hero:before{animation:none}.geo-sl-hero .geo-sl-btn{transition:none}}
 @media(hover:none){.geo-sl-hero:before{animation-duration:90s}}
-@media(prefers-reduced-motion:reduce){.geo-sl-particles{display:none}.geo-sl-hero:before{animation:none}.geo-sl-hero .geo-sl-btn{transition:none}}
+@keyframes geoSlOrbit{from{transform:rotate(-13deg) scale(1)}to{transform:rotate(347deg) scale(1)}}
 
-/* Alternancia cromática SimLab: turquesa/azul, morado/negro y amarillo/negro.
-   Se conservan íntegros los efectos, animaciones y scripts existentes del hero. */
-:root{--simlab-purple:#902DDC;--simlab-yellow:#FFC72C}
-
-/* HERO: atmósfera turquesa y azul; solo se ajustan colores, no animaciones ni capas. */
-.geo-sl-hero{
- background:
-  radial-gradient(ellipse 72% 88% at 78% 48%,rgba(46,130,240,.24),transparent 72%),
-  radial-gradient(ellipse 48% 66% at 16% 100%,rgba(0,184,189,.22),transparent 72%),
-  radial-gradient(ellipse 60% 62% at 52% -18%,rgba(21,88,192,.22),transparent 75%),
-  linear-gradient(125deg,#080D1B 0%,#0C2034 44%,#102B43 72%,#0C1422 100%);
-}
-.geo-sl-hero .geo-sl-eyebrow{color:#8AF5F0;text-shadow:0 0 22px rgba(0,184,189,.32)}
-.geo-sl-hero h1{color:#F7FAFF;text-shadow:0 5px 32px rgba(0,0,0,.24)}
-.geo-sl-hero .geo-sl-grad{
- background:linear-gradient(100deg,#8AF5F0 0%,#A9C8FF 55%,#2E82F0 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 0 22px rgba(0,184,189,.24))
-}
-.geo-sl-hero p.lead{color:#E0EDF8;text-shadow:0 2px 18px rgba(0,0,0,.22)}
-.geo-sl-hero .mp-bc,.geo-sl-hero .mp-bc a{color:#D6E7F8}
-.geo-sl-hero .geo-sl-badge{color:#F7F8FC}
-.geo-sl-hero .geo-sl-badge b{color:var(--simlab-yellow);text-shadow:0 0 12px rgba(255,199,44,.55)}
-.geo-sl-hero .geo-sl-btn{background:linear-gradient(105deg,#00AEB5 0%,#2E82F0 100%);color:#FFFFFF;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 8px 28px rgba(0,184,189,.22),0 0 42px rgba(46,130,240,.12)}
-.geo-sl-hero .geo-sl-btn:hover{box-shadow:0 10px 34px rgba(0,184,189,.3),0 0 48px rgba(46,130,240,.2)}
-.geo-sl-hero .geo-sl-btn.alt{background:rgba(255,255,255,.055);border:1px solid rgba(220,230,255,.52);color:#F7F8FC}
-
-/* Alternancia continua desde el hero: hero oscuro → claro → oscuro → claro.
-   Fondos a sangre independientes para evitar que una sección invada otra. */
+/* Fondos fluidos: claros predominantes y un cierre oscuro. */
 .geo-sl-page #que-es,.geo-sl-page #diferencia,.geo-sl-page #vr,.geo-sl-page #composer,
-.geo-sl-page #collab,.geo-sl-page #por-que,.geo-sl-page #faq,.geo-sl-page #contacto-simlab{
- position:relative;isolation:isolate
-}
+.geo-sl-page #collab,.geo-sl-page #por-que,.geo-sl-page #faq,.geo-sl-page #contacto-simlab{position:relative;isolation:isolate}
 .geo-sl-page #que-es::before,.geo-sl-page #diferencia::before,.geo-sl-page #vr::before,
 .geo-sl-page #composer::before,.geo-sl-page #collab::before,.geo-sl-page #por-que::before,
-.geo-sl-page #faq::before,.geo-sl-page #contacto-simlab::before{
- content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;
- transform:translateX(-50%);pointer-events:none
-}
-.geo-sl-page #que-es .geo-sl-highlight,.geo-sl-page #diferencia .geo-sl-highlight,
-.geo-sl-page #vr .geo-sl-highlight,.geo-sl-page #composer .geo-sl-highlight,
-.geo-sl-page #collab .geo-sl-highlight,.geo-sl-page #por-que .geo-sl-highlight,
-.geo-sl-page #faq .geo-sl-highlight,.geo-sl-page #contacto-simlab .geo-sl-highlight{
- background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent
-}
+.geo-sl-page #faq::before,.geo-sl-page #contacto-simlab::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none}
+.geo-sl-page #que-es .geo-sl-highlight,.geo-sl-page #diferencia .geo-sl-highlight,.geo-sl-page #vr .geo-sl-highlight,
+.geo-sl-page #composer .geo-sl-highlight,.geo-sl-page #collab .geo-sl-highlight,.geo-sl-page #por-que .geo-sl-highlight,
+.geo-sl-page #faq .geo-sl-highlight,.geo-sl-page #contacto-simlab .geo-sl-highlight{background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 
-/* 1. CLARO — explicación general; alterna con el hero oscuro. */
-.geo-sl-page #que-es::before{background:linear-gradient(125deg,#F1FFFF 0%,#DDF7F5 48%,#E8F1FF 100%)}
-.geo-sl-page #que-es{color:var(--foreground)}
-.geo-sl-page #que-es h2{color:var(--heading)}
-.geo-sl-page #que-es .geo-sl-highlight,.geo-sl-page #vr .geo-sl-highlight,
-.geo-sl-page #collab .geo-sl-highlight,.geo-sl-page #faq .geo-sl-highlight{
- background:var(--grad-text-light)
-}
-.geo-sl-page #que-es .geo-sl-sub,.geo-sl-page #que-es .geo-sl-ar p{color:var(--muted-foreground)}
-.geo-sl-page #que-es .geo-sl-ar div{
- background:rgba(255,255,255,.94);border-color:var(--border-2);color:var(--foreground);
- box-shadow:0 12px 32px rgba(21,65,120,.07)
-}
-.geo-sl-page #que-es .geo-sl-ar div.on{background:linear-gradient(145deg,#FFFFFF 0%,#EAF3FF 100%);border-color:var(--primary)}
+/* Explicación: blanco con una entrada azul muy suave desde el hero. */
+.geo-sl-page #que-es::before{background:linear-gradient(180deg,#F5F8FC 0%,#FFFFFF 38%,#FFFFFF 100%)}
+.geo-sl-page #que-es,.geo-sl-page #vr,.geo-sl-page #collab,.geo-sl-page #faq{color:var(--foreground)}
+.geo-sl-page #que-es h2,.geo-sl-page #vr h2,.geo-sl-page #collab h2,.geo-sl-page #faq h2{color:var(--heading)}
+.geo-sl-page #que-es .geo-sl-highlight,.geo-sl-page #vr .geo-sl-highlight,.geo-sl-page #collab .geo-sl-highlight,.geo-sl-page #faq .geo-sl-highlight{background:var(--grad-text-light)}
+.geo-sl-page #que-es .geo-sl-sub,.geo-sl-page #que-es .geo-sl-ar p,.geo-sl-page #vr .geo-sl-sub,.geo-sl-page #collab .geo-sl-sub,.geo-sl-page #collab li,.geo-sl-page #faq details p{color:var(--muted-foreground)}
+.geo-sl-page #que-es .geo-sl-ar div{background:rgba(255,255,255,.96);border-color:var(--border-2);color:var(--foreground);box-shadow:0 12px 32px rgba(21,65,120,.06)}
+.geo-sl-page #que-es .geo-sl-ar div.on{background:linear-gradient(145deg,#FFFFFF 0%,var(--bg-azul-claro) 100%);border-color:var(--primary)}
 
-/* 2. OSCURO — comparación VR/Composer; navy con reflejo turquesa. */
-.geo-sl-page #diferencia::before{
- background:radial-gradient(ellipse at 82% 8%,var(--glow-turquesa),transparent 48%),var(--grad-bg-dark)
-}
-.geo-sl-page #diferencia{color:var(--on-dark)}
-.geo-sl-page #diferencia h2{color:var(--on-dark-heading)}
-.geo-sl-page #diferencia .geo-sl-highlight,.geo-sl-page #composer .geo-sl-highlight,
-.geo-sl-page #por-que .geo-sl-highlight,.geo-sl-page #contacto-simlab .geo-sl-highlight{
- background:var(--grad-text-dark)
-}
-.geo-sl-page #diferencia .geo-sl-sub{color:var(--on-dark-desc)}
-.geo-sl-page #diferencia .geo-sl-pro{
- background:linear-gradient(145deg,#FFFFFF 0%,#F5F8FF 100%);
- border:1px solid rgba(255,255,255,.78);color:var(--foreground);
- box-shadow:0 14px 34px rgba(0,0,0,.22)
-}
-.geo-sl-page #diferencia .geo-sl-pro .for,.geo-sl-page #diferencia .geo-sl-pro li{color:#40546D}
-.geo-sl-page #diferencia .geo-sl-pro.vr{border-top:3px solid #902DDC}
-.geo-sl-page #diferencia .geo-sl-pro.cp{border-top:3px solid #FFC72C}
-.geo-sl-page #diferencia .geo-sl-pick div{
- background:rgba(16,33,58,.82);border:1px solid rgba(138,245,240,.24);
- color:var(--on-dark-heading);box-shadow:0 8px 24px rgba(0,0,0,.18)
-}
-.geo-sl-page #diferencia .geo-sl-pick .v{color:#C99AFF}
-.geo-sl-page #diferencia .geo-sl-pick .c{color:#FFD76A}
+/* Comparación: azul grisáceo tenue, sin bloque oscuro. */
+.geo-sl-page #diferencia::before{background:linear-gradient(125deg,#F5F8FC 0%,#EDF3FA 52%,#F8FBFF 100%)}
+.geo-sl-page #diferencia{color:var(--foreground)}
+.geo-sl-page #diferencia h2{color:var(--heading)}
+.geo-sl-page #diferencia .geo-sl-highlight{background:var(--grad-text-light)}
+.geo-sl-page #diferencia .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #diferencia .geo-sl-pro{background:linear-gradient(145deg,#FFFFFF 0%,#F8FBFF 100%);border:1px solid var(--border-2);color:var(--foreground);box-shadow:0 14px 34px rgba(21,65,120,.07)}
+.geo-sl-page #diferencia .geo-sl-pro .for,.geo-sl-page #diferencia .geo-sl-pro li{color:var(--muted-foreground)}
+.geo-sl-page #diferencia .geo-sl-pro.vr{border-top:3px solid var(--simlab-purple)}
+.geo-sl-page #diferencia .geo-sl-pro.cp{border-top:3px solid var(--simlab-yellow)}
+.geo-sl-page #diferencia .geo-sl-pick div{background:rgba(255,255,255,.9);border:1px solid var(--border);color:var(--foreground);box-shadow:0 8px 24px rgba(21,65,120,.045)}
+.geo-sl-page #diferencia .geo-sl-pick .v{color:var(--simlab-purple)}
+.geo-sl-page #diferencia .geo-sl-pick .c{color:var(--cptx)}
 
-/* 3. CLARO — SimLab VR; conserva acentos morados en detalles y tarjetas. */
-.geo-sl-page #vr::before{background:linear-gradient(125deg,#F8F4FF 0%,#F5F0FC 48%,#EAF1FF 100%)}
-.geo-sl-page #vr{color:var(--foreground)}
-.geo-sl-page #vr h2{color:var(--heading)}
-.geo-sl-page #vr .geo-sl-sub{color:var(--muted-foreground)}
-.geo-sl-page #vr .geo-sl-card{
- background:rgba(255,255,255,.97);border-color:#DCC9F0;
- box-shadow:0 14px 38px rgba(35,16,57,.09)
-}
-.geo-sl-page #vr .geo-sl-card h3{color:#2A1466}
+/* SimLab VR: blanco; morado reservado a detalles y jerarquía de producto. */
+.geo-sl-page #vr::before{background:linear-gradient(135deg,#FFFFFF 0%,#F8FBFF 68%,#F4F0FA 100%)}
+.geo-sl-page #vr .geo-sl-card{background:#FFFFFF;border-color:var(--border-2);box-shadow:0 14px 38px rgba(21,65,120,.065)}
+.geo-sl-page #vr .geo-sl-card h3{color:var(--heading)}
 .geo-sl-page #vr .geo-sl-card p{color:var(--muted-foreground)}
 
-/* 4. OSCURO — SimLab Composer; amarillo de marca hacia negro. */
-.geo-sl-page #composer::before{
- background:radial-gradient(ellipse at 18% 10%,rgba(255,199,44,.25),transparent 48%),linear-gradient(135deg,#48320B 0%,#21190D 48%,#080808 100%)
-}
-.geo-sl-page #composer{color:var(--on-dark)}
-.geo-sl-page #composer h2{color:var(--on-dark-heading)}
-.geo-sl-page #composer .geo-sl-sub{color:var(--on-dark-desc)}
-.geo-sl-page #composer .geo-sl-card{
- background:rgba(255,255,255,.97);border-color:rgba(255,255,255,.78);
- box-shadow:0 14px 38px rgba(0,0,0,.2)
-}
-.geo-sl-page #composer .geo-sl-card h3{color:#805A12}
+/* Composer: fondo marfil muy tenue; amarillo solo como acento. */
+.geo-sl-page #composer::before{background:linear-gradient(135deg,#FFFFFF 0%,#FBFAF6 58%,#F5F8FC 100%)}
+.geo-sl-page #composer{color:var(--foreground)}
+.geo-sl-page #composer h2{color:var(--heading)}
+.geo-sl-page #composer .geo-sl-highlight{background:var(--grad-text-light)}
+.geo-sl-page #composer .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #composer .geo-sl-card{background:#FFFFFF;border-color:rgba(217,154,36,.28);box-shadow:0 14px 38px rgba(21,65,120,.065)}
+.geo-sl-page #composer .geo-sl-card h3{color:var(--heading)}
 .geo-sl-page #composer .geo-sl-card p{color:var(--muted-foreground)}
 
-/* 5. CLARO — VR Collaboration; fondo turquesa/azul. */
-.geo-sl-page #collab::before{background:linear-gradient(125deg,#F1FFFF 0%,#DDF7F5 52%,#E8F1FF 100%)}
-.geo-sl-page #collab{background:transparent;border-color:transparent;color:var(--foreground);box-shadow:none}
-.geo-sl-page #collab h2{color:var(--heading)}
-.geo-sl-page #collab .geo-sl-sub,.geo-sl-page #collab li{color:var(--muted-foreground)}
-
-/* 6. OSCURO — razones para elegir Model Pro; navy/azul con luz turquesa. */
-.geo-sl-page #por-que::before{
- background:radial-gradient(ellipse at 18% 10%,rgba(0,184,189,.18),transparent 50%),var(--grad-bg-dark)
-}
-.geo-sl-page #por-que{color:var(--on-dark)}
-.geo-sl-page #por-que h2{color:var(--on-dark-heading)}
-.geo-sl-page #por-que .geo-sl-sub{color:var(--on-dark-desc)}
-.geo-sl-page #por-que .geo-sl-why div{
- background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.78);
- box-shadow:0 10px 28px rgba(0,0,0,.18)
-}
+/* Collaboration y razones: continuidad clara, sin otro bloque oscuro. */
+.geo-sl-page #collab::before{background:linear-gradient(125deg,#F5F8FC 0%,#EDF5FF 55%,#F8FBFF 100%)}
+.geo-sl-page #collab{background:transparent;border-color:var(--border-2);color:var(--foreground);box-shadow:0 10px 30px rgba(21,65,120,.045)}
+.geo-sl-page #por-que::before{background:linear-gradient(125deg,#FFFFFF 0%,#F5F8FC 55%,#EAF3FF 100%)}
+.geo-sl-page #por-que{color:var(--foreground)}
+.geo-sl-page #por-que h2{color:var(--heading)}
+.geo-sl-page #por-que .geo-sl-highlight{background:var(--grad-text-light)}
+.geo-sl-page #por-que .geo-sl-sub{color:var(--muted-foreground)}
+.geo-sl-page #por-que .geo-sl-why div{background:#FFFFFF;border:1px solid var(--border-2);box-shadow:0 10px 28px rgba(21,65,120,.055)}
 .geo-sl-page #por-que .geo-sl-why b{color:var(--heading)}
 .geo-sl-page #por-que .geo-sl-why span{color:var(--muted-foreground)}
 
-/* 7. CLARO — preguntas frecuentes; amarillo suave, texto navy. */
-.geo-sl-page #faq::before{
- background:radial-gradient(ellipse at 82% 8%,rgba(255,199,44,.17),transparent 48%),linear-gradient(125deg,#FFF9E8 0%,#FFFDF6 52%,#EAF1FF 100%)
-}
-.geo-sl-page #faq{color:var(--foreground)}
-.geo-sl-page #faq h2{color:var(--heading)}
-.geo-sl-page #faq summary{color:#674A0B}
-.geo-sl-page #faq details{background:rgba(255,255,255,.94);border-color:rgba(149,89,0,.20)}
+/* FAQ: blanco limpio con una nota cálida muy discreta. */
+.geo-sl-page #faq::before{background:linear-gradient(125deg,#FFFFFF 0%,#FBFCFE 58%,#FFFDF7 100%)}
+.geo-sl-page #faq summary{color:var(--heading)}
+.geo-sl-page #faq summary::after{color:var(--simlab-purple)}
+.geo-sl-page #faq details{background:rgba(255,255,255,.96);border-color:var(--border)}
 .geo-sl-page #faq details p{color:var(--muted-foreground)}
 
-/* 8. OSCURO — cierre/contacto; navy con reflejo turquesa y formulario blanco. */
-.geo-sl-page #contacto-simlab::before{
- background:radial-gradient(ellipse at 15% 10%,rgba(0,184,189,.24),transparent 52%),linear-gradient(125deg,#0D5260 0%,#102B43 48%,#0C1422 100%)
-}
+/* Contacto: cierre navy, conectado con el lenguaje visual Model Pro. */
+.geo-sl-page #contacto-simlab::before{background:radial-gradient(ellipse at 15% 10%,var(--glow-turquesa),transparent 52%),var(--grad-bg-dark)}
 .geo-sl-page #contacto-simlab{color:var(--on-dark)}
 .geo-sl-page #contacto-simlab h2{color:var(--on-dark-heading)}
+.geo-sl-page #contacto-simlab .geo-sl-highlight{background:var(--grad-text-dark)}
 .geo-sl-page #contacto-simlab .geo-sl-sub{color:var(--on-dark-desc)}
-.geo-sl-page #contacto-simlab .geo-sl-formbox{background:#FFFFFF;color:var(--foreground);border-color:var(--border-2)}
+.geo-sl-page #contacto-simlab .geo-sl-formbox{background:#FFFFFF;color:var(--foreground);border-color:var(--border-2);box-shadow:0 18px 48px rgba(0,0,0,.16)}
 .geo-sl-page #contacto-simlab .geo-sl-formbox h2{color:var(--heading)}
 .geo-sl-page #contacto-simlab .geo-sl-formbox p{color:var(--muted-foreground)}
+
+/* Encabezados de producto: navy Model Pro; color SimLab en una línea de acento. */
+.geo-sl-prodhead.vrh{background:linear-gradient(110deg,var(--dark-bg),var(--secondary) 72%,#173D69);border-left:4px solid var(--simlab-purple);color:#FFFFFF}
+.geo-sl-prodhead.cph{background:linear-gradient(110deg,var(--dark-bg),var(--secondary) 72%,#173D69);border-left:4px solid var(--simlab-yellow);color:#FFFFFF}
+.geo-sl-prodhead.cph .geo-sl-ico{color:var(--simlab-yellow)!important}
+.geo-sl-prodhead.vrh .geo-sl-ico{color:#D8C1FF!important}
+.geo-sl-prodhead.cph h2,.geo-sl-prodhead.vrh h2{color:#FFFFFF}
+.geo-sl-prodhead.cph p,.geo-sl-prodhead.vrh p{color:var(--on-dark-desc)}
 </style>
 
 <style id="geo-sl-floating-navigation">
