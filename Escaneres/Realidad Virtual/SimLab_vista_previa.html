@@ -2806,7 +2806,7 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
  if(!hero||!canvas||!canvas.getContext)return;
  const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce)return;
- let w=0,h=0,dpr=1,raf=0,last=0,mouse={x:-9999,y:-9999,active:false},dust=[],sparks=[],stars=[];
+ let w=0,h=0,dpr=1,raf=0,last=0,mouse={x:-9999,y:-9999,active:false},dust=[],sparks=[],stars=[],cursorTrail=[];
  const palette=['#902DDC','#FFC72C','#8AF5F0','#A9C8FF','#E9D4FF'];
  function resize(){
   const r=hero.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);
@@ -2816,7 +2816,23 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
   sparks=Array.from({length:30},()=>({x:Math.random()*w,y:Math.random()*h,v:Math.random()*.42+.12,r:Math.random()*1.6+.45,p:Math.random()*6.28}));
   stars=Array.from({length:78},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.45+.35,p:Math.random()*6.28,a:Math.random()*.65+.2,flare:Math.random()>.78,c:Math.random()>.65?'#FFC72C':(Math.random()>.5?'#E9D4FF':'#DDF8FF')}));
  }
- function move(e){const r=hero.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.active=true}
+ function setPointer(x,y){
+  const dx=mouse.active?x-mouse.x:0,dy=mouse.active?y-mouse.y:0,dist=Math.hypot(dx,dy);
+  if(mouse.active&&dist>1){
+   const steps=Math.min(8,Math.max(1,Math.ceil(dist/9)));
+   for(let i=1;i<=steps;i++){
+    const tx=mouse.x+dx*i/steps,ty=mouse.y+dy*i/steps;
+    const count=dist>24?2:1;
+    for(let j=0;j<count;j++)cursorTrail.push({x:tx+(Math.random()-.5)*5,y:ty+(Math.random()-.5)*5,
+     vx:(Math.random()-.5)*1.05-dx*.012,vy:(Math.random()-.5)*1.05-dy*.012-.18,
+     life:1,max:Math.random()*.45+.65,r:Math.random()*1.8+.65,
+     c:Math.random()>.58?'#FFC72C':(Math.random()>.5?'#E9D4FF':'#DDF8FF'),phase:Math.random()*6.28});
+   }
+   if(cursorTrail.length>260)cursorTrail.splice(0,cursorTrail.length-260);
+  }
+  mouse.x=x;mouse.y=y;mouse.active=true;
+ }
+ function move(e){const r=hero.getBoundingClientRect();setPointer(e.clientX-r.left,e.clientY-r.top)}
  function leave(){mouse.active=false}
  function draw(now){
   raf=requestAnimationFrame(draw);if(now-last<30)return;last=now;
@@ -2854,6 +2870,18 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
    ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-12,s.y-4);ctx.stroke();
    ctx.globalAlpha=pulse;ctx.fillStyle='#F4E7FF';ctx.beginPath();ctx.arc(s.x,s.y,s.r*.55,0,Math.PI*2);ctx.fill();
   }
+  // Estela del cursor: polvo de estrellas que se dispersa y se desvanece
+  for(let i=cursorTrail.length-1;i>=0;i--){
+   const p=cursorTrail[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.008;p.life-=.018/p.max;
+   if(p.life<=0){cursorTrail.splice(i,1);continue;}
+   const flicker=.55+.45*Math.sin(t*9+p.phase),alpha=Math.max(0,p.life)*flicker;
+   ctx.globalAlpha=alpha;ctx.fillStyle=p.c;ctx.shadowBlur=12;ctx.shadowColor=p.c;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.55+.45*p.life),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+   if(p.life>.42){
+    const len=p.r*2.8*flicker;ctx.globalAlpha=alpha*.72;ctx.strokeStyle=p.c;ctx.lineWidth=.7;
+    ctx.beginPath();ctx.moveTo(p.x-len,p.y);ctx.lineTo(p.x+len,p.y);ctx.moveTo(p.x,p.y-len);ctx.lineTo(p.x,p.y+len);ctx.stroke();
+   }
+  }
   // El cursor activa ondas concéntricas, como un campo de energía
   if(mouse.active){
    for(let k=0;k<3;k++){const radius=((t*34+k*48)%145)+12;ctx.globalAlpha=(1-(radius-12)/157)*.22;ctx.strokeStyle=k%2?'#FFC72C':'#CFA0FF';ctx.lineWidth=1;ctx.beginPath();ctx.arc(mouse.x,mouse.y,radius,0,Math.PI*2);ctx.stroke();}
@@ -2864,7 +2892,7 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
   ctx.globalAlpha=1;
  }
  hero.addEventListener('pointermove',move,{passive:true});hero.addEventListener('pointerleave',leave,{passive:true});
- hero.addEventListener('touchmove',e=>{if(!e.touches.length)return;const r=hero.getBoundingClientRect();mouse.x=e.touches[0].clientX-r.left;mouse.y=e.touches[0].clientY-r.top;mouse.active=true},{passive:true});
+ hero.addEventListener('touchmove',e=>{if(!e.touches.length)return;const r=hero.getBoundingClientRect();setPointer(e.touches[0].clientX-r.left,e.touches[0].clientY-r.top)},{passive:true});
  hero.addEventListener('touchend',leave,{passive:true});
  if('ResizeObserver'in window)new ResizeObserver(resize).observe(hero);else addEventListener('resize',resize,{passive:true});
  resize();raf=requestAnimationFrame(draw);
