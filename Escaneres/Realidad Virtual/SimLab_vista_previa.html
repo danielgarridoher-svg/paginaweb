@@ -2549,19 +2549,32 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-page #que-es .geo-sl-ar p{color:#526783}
 .geo-sl-page #que-es .geo-sl-ar div.on{background:linear-gradient(145deg,#FFFFFF 0%,#EAF3FF 100%);border-color:#00AEB5}
 
-/* 2. Morado a negro: comparación VR / Composer. Las tarjetas conservan su fondo claro. */
+/* Continuación de la sección introductoria: ¿Qué es SimLab? + comparación VR/Composer.
+   Ambas partes pertenecen al mismo bloque visual claro. */
 .geo-sl-page #diferencia::before{
- background:radial-gradient(ellipse at 18% 12%,rgba(144,45,220,.32),transparent 52%),linear-gradient(135deg,#28113F 0%,#171025 52%,#080A10 100%)
+ background:linear-gradient(125deg,#FFFFFF 0%,#F7FAFF 48%,#EAF3FF 100%)
 }
+.geo-sl-page #diferencia{color:#172B45}
 .geo-sl-page #diferencia h2{
- background:linear-gradient(100deg,#E9D4FF 0%,#C99BFF 52%,#8AF5F0 100%);
+ background:linear-gradient(100deg,#1558C0 0%,#2E82F0 52%,#00B8BD 100%);
  background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent
 }
-.geo-sl-page #diferencia .geo-sl-sub{color:#E1D8EE}
-.geo-sl-page #diferencia .geo-sl-pro{background:linear-gradient(145deg,#FFFFFF 0%,#F5F0FF 100%);color:#172B45;box-shadow:0 16px 38px rgba(0,0,0,.2)}
+.geo-sl-page #diferencia .geo-sl-sub{color:#526783}
+.geo-sl-page #diferencia .geo-sl-pro{
+ background:linear-gradient(145deg,#FFFFFF 0%,#F5F8FF 100%);
+ border:1px solid #D6E3F1;color:#172B45;
+ box-shadow:0 14px 34px rgba(21,65,120,.09)
+}
 .geo-sl-page #diferencia .geo-sl-pro .for,
 .geo-sl-page #diferencia .geo-sl-pro li{color:#40546D}
-.geo-sl-page #diferencia .geo-sl-pick div{background:rgba(255,255,255,.94);color:#33445B}
+.geo-sl-page #diferencia .geo-sl-pro.vr{border-top:3px solid #902DDC}
+.geo-sl-page #diferencia .geo-sl-pro.cp{border-top:3px solid #FFC72C}
+.geo-sl-page #diferencia .geo-sl-pick div{
+ background:rgba(255,255,255,.94);border:1px solid #D6E3F1;color:#33445B;
+ box-shadow:0 8px 24px rgba(21,65,120,.06)
+}
+.geo-sl-page #diferencia .geo-sl-pick .v{color:#902DDC}
+.geo-sl-page #diferencia .geo-sl-pick .c{color:#805A12}
 
 /* 3. Morado a negro: SimLab VR. */
 .geo-sl-page #vr::before{
