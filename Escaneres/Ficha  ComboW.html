@@ -57,13 +57,13 @@ img{max-width:100%;display:block}
 .mp-q:hover{background:var(--az2)}
 
 /* subnav del producto (anclas) */
-.mp-sub{position:sticky;top:68px;z-index:90;background:var(--dk);border-bottom:1px solid rgba(255,255,255,.08)}
-.mp-sub .mp-co{display:flex;align-items:center;gap:26px;height:50px;overflow-x:auto;scrollbar-width:none}
-.mp-sub .mp-co::-webkit-scrollbar{display:none}
-.mp-sub b{color:#fff;font-size:15px;white-space:nowrap;margin-right:auto}
-.mp-sub a{color:#AEC2E0;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
-.mp-sub a:hover,.mp-sub a.on{color:#fff;border-color:var(--tq2)}
-.mp-sub a.mp-sub-cta{background:var(--azlite);color:#fff;border-radius:7px;padding:6px 14px;font-weight:600;border-bottom:0;margin-left:6px}
+.mp-pnav{position:sticky;top:68px;z-index:90;background:var(--dk);border-bottom:1px solid rgba(255,255,255,.08)}
+.mp-pnav .mp-co{display:flex;align-items:center;gap:26px;height:50px;overflow-x:auto;scrollbar-width:none}
+.mp-pnav .mp-co::-webkit-scrollbar{display:none}
+.mp-pnav b{color:#fff;font-size:15px;white-space:nowrap;margin-right:auto}
+.mp-pnav a{color:#AEC2E0;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+.mp-pnav a:hover,.mp-pnav a.on{color:#fff;border-color:var(--tq2)}
+.mp-pnav a.mp-sub-cta{background:var(--azlite);color:#fff;border-radius:7px;padding:6px 14px;font-weight:600;border-bottom:0;margin-left:6px}
 
 /* hero */
 .mp-hero{position:relative;color:#F4F6F9;overflow:hidden;background:linear-gradient(125deg,#0C1422 0%,#10213A 58%,#0E1B33 100%)}
@@ -351,8 +351,8 @@ table.mp-tbl{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520p
 @media (max-width:760px){
   .mp-nav{display:none}
   .mp-bar{gap:12px}
-  .mp-sub b{display:none}
-  .mp-sub{top:68px}
+  .mp-pnav b{display:none}
+  .mp-pnav{top:68px}
 }
 @media (max-width:560px){
   .mp-co{padding-left:20px;padding-right:20px}
@@ -723,6 +723,14 @@ body{font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-se
 /* Evita que elementos decorativos o bloques anchos desplacen toda la página. Las tablas conservan su desplazamiento dentro de su contenedor. */
 html,body{width:100%;max-width:100%;overflow-x:clip}
 .mp-wrap{width:100%;max-width:100%;overflow-x:clip}
+
+/* ===== Marcas de validación (borrar al aprobar) · solo var(--token) ===== */
+.mp-val{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:var(--warning-bg);color:var(--warning-text)!important;-webkit-text-fill-color:var(--warning-text)!important;border:1px solid var(--warning);font:700 11px/1.5 var(--font-body);letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+body.mp-novals .mp-val{display:none}
+.mp-draftbar{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:999px;background:var(--secondary);color:var(--on-dark);font:600 13px var(--font-body);box-shadow:0 8px 24px rgba(14,27,51,.35)}
+.mp-draftbar button{border:0;border-radius:999px;padding:5px 12px;background:var(--warning-bg);color:var(--warning-text);font:700 12px var(--font-body);cursor:pointer}
+.mp-pnav a.mp-sub-cta{background:var(--blue-mid)}
+.mp-keys b{white-space:nowrap;font-size:22px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://model-pro.com.mx/"},{"@type":"ListItem","position":2,"name":"Escáneres 3D","item":"https://model-pro.com.mx/escaneres-3d/"},{"@type":"ListItem","position":3,"name":"FreeScan Combo Plus Wireless","item":"https://model-pro.com.mx/escaneres-3d/freescan-combo-plus-wireless/"}]}
@@ -782,11 +790,12 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
   </div>
 </header>
 
-<div class="mp-sub"><div class="mp-co">
+<div class="mp-pnav"><div class="mp-co">
   <b>FreeScan Combo+ Wireless</b>
   <a href="#uso">Para qué sirve</a>
   <a href="#tamano">¿Es para ti?</a>
   <a href="#modos">Modos</a>
+  <a href="#flujo">Software</a>
   <a href="#datos">Datos técnicos</a>
   <a href="#faq">Preguntas</a>
   <a href="#contacto" class="mp-sub-cta">Demo</a>
@@ -810,7 +819,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
         <div><b>0.02 mm</b><span>precisión</span></div>
         <div><b>93</b><span>líneas láser</span></div>
         <div><b>550 g</b><span>peso</span></div>
-        <div><b>2 h</b><span>por batería</span></div>
+        <div><b>2 h</b><span>por batería<span class="mp-val">validar</span></span></div>
       </div>
     </div>
   </div>
@@ -910,7 +919,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
         <span class="mp-fs-result">APLICACIÓN · SEGÚN TU PROYECTO</span>
       </article>
     </div>
-    <div class="mp-flow-note"><strong>No necesitas comprar otro software para escanear.</strong> FreeScan ya incluye el suyo y genera el STL. Geomagic Design X (ingeniería inversa) y Geomagic Control X (inspección) son opcionales y se compran por separado.</div>
+    <div class="mp-flow-note"><strong>No necesitas comprar otro software para escanear.</strong> FreeScan ya incluye el suyo y genera el STL. Geomagic Design X (ingeniería inversa) y Geomagic Control X (inspección) son opcionales y se compran por separado.<span class="mp-val">validar qué incluye la compra</span></div>
   </div>
 </section>
 
@@ -928,13 +937,13 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
       <article class="mp-spec-card mp-spec-card-main"><span class="mp-spec-icon"><i class="ti ti-frame"></i></span><span class="mp-spec-label">Campo de visión</span><strong>580 × 650 <small>mm</small></strong><p>Lo que cubre de una pasada con láser.</p><div class="mp-spec-foot">830 × 700 mm <span>Con infrarrojo</span></div></article>
       <article class="mp-spec-card"><span class="mp-spec-icon"><i class="ti ti-target"></i></span><span class="mp-spec-label">Precisión volumétrica</span><strong>0.02 + 0.03 <small>mm/m</small></strong><p>Exactitud al medir piezas más grandes. Mejora con fotogrametría VPG.</p><div class="mp-spec-foot">0.02 + 0.015 mm/m <span>Con VPG</span></div></article>
       <article class="mp-spec-card"><span class="mp-spec-icon"><i class="ti ti-device-mobile"></i></span><span class="mp-spec-label">Diseño compacto</span><strong>550 <small>g</small></strong><p>Ligero para manejarlo con una mano.</p><div class="mp-spec-foot">189 × 81 × 53 mm <span>Dimensiones</span></div></article>
-      <article class="mp-spec-card"><span class="mp-spec-icon"><i class="ti ti-battery-2"></i></span><span class="mp-spec-label">Trabajo inalámbrico</span><strong>Hasta 2 <small>h</small></strong><p>Escaneo continuo con batería.</p><div class="mp-spec-foot">Wi-Fi 7 <span>También USB 3.0</span></div></article>
+      <article class="mp-spec-card"><span class="mp-spec-icon"><i class="ti ti-battery-2"></i></span><span class="mp-spec-label">Trabajo inalámbrico</span><strong>Hasta 2 <small>h</small></strong><p>Escaneo continuo con batería.<span class="mp-val">validar</span></p><div class="mp-spec-foot">Wi-Fi 7 <span>También USB 3.0</span></div></article>
     </div>
     <details class="mp-det mp-spec-details mp-computer-details">
       <summary><span><i class="ti ti-device-desktop"></i> Computadora recomendada</span><i class="ti ti-chevron-down"></i></summary>
       <div class="mp-spec-computer">
         <div class="mp-spec-computer-copy">
-          <div><span class="mp-spec-label">Estación de trabajo</span><h3>Requisitos para el software de escaneo</h3><p>Considera esta configuración al integrar el equipo a tu operación.</p></div>
+          <div><span class="mp-spec-label">Estación de trabajo</span><h3>Requisitos para el software de escaneo</h3><p>Es la configuración que recomienda el fabricante; te ayudamos a definir la adecuada para tu caso.<span class="mp-val">validar mínima o ideal</span></p></div>
         </div>
         <div class="mp-spec-requirements">
           <div><span>Sistema operativo</span><b>Windows 10 / 11 Pro</b></div>
@@ -962,7 +971,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
         <tr><td>Autonomía</td><td>Hasta 2 horas de escaneo continuo</td></tr>
         <tr><td>Temperatura / humedad</td><td>−10 a 40 °C · 10 a 90 %</td></tr>
         <tr><td>Computadora recomendada</td><td>Windows 10/11 Pro · Intel Core Ultra 9 275HX o superior · NVIDIA RTX 5080 Laptop o superior (12 GB) · 64 GB DDR5 · USB 3.0</td></tr>
-        <tr><td>Calibración y pruebas</td><td>Laboratorio acreditado ISO/IEC 17025 · ISO 10360</td></tr>
+        <tr><td>Calibración y pruebas</td><td>Laboratorio acreditado ISO/IEC 17025 · ISO 10360<span class="mp-val">validar</span></td></tr>
       </tbody></table></div>
       <p class="mp-spec-source">Las especificaciones pueden variar según la configuración y las condiciones de uso. Consulta la documentación del fabricante para confirmar los requisitos de tu proyecto.</p>
     </details>
@@ -1099,13 +1108,12 @@ document.querySelectorAll(".mp-fq button").forEach(function(b){
   b.addEventListener("click",function(){var fq=b.parentElement,o=fq.classList.toggle("is-open");b.setAttribute("aria-expanded",o?"true":"false")});
 });
 (function(){
-  var links=[].slice.call(document.querySelectorAll('.mp-sub a[href^="#"]:not(.mp-sub-cta)'));
+  var links=[].slice.call(document.querySelectorAll('.mp-pnav a[href^="#"]:not(.mp-sub-cta)'));
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
   if(!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===id)})}})},{rootMargin:"-30% 0px -60% 0px"});
   secs.forEach(function(s){if(s)io.observe(s)});
 })();
-this.textContent=h?'Mostrar marcas':'Ocultar marcas'});
 
 
 </script>
@@ -1253,5 +1261,7 @@ this.textContent=h?'Mostrar marcas':'Ocultar marcas'});
 (function(){var q=document.querySelector(".mp-q"),hero=document.querySelector(".hero");if(!q||!hero||!("IntersectionObserver"in window))return;var io=new IntersectionObserver(function(e){q.classList.toggle("is-solid",!e[0].isIntersecting)},{threshold:0});io.observe(hero)})();
 
 </script>
+<div class="mp-draftbar"><span>Borrador con marcas de validación</span><button type="button" id="mpvalbtn">Ocultar marcas</button></div>
+<script>(function(){var b=document.getElementById("mpvalbtn");if(b)b.addEventListener("click",function(){var h=document.body.classList.toggle("mp-novals");b.textContent=h?"Mostrar marcas":"Ocultar marcas"})})();</script>
 </body>
 </html>
