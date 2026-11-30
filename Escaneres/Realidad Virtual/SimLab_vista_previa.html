@@ -2481,13 +2481,47 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
 }
-.geo-sl-page #diferencia .geo-sl-pro{background:linear-gradient(145deg,#FFFFFF 0%,#F8FBFF 100%);border:1px solid var(--border-2);color:var(--foreground);box-shadow:0 14px 34px rgba(21,65,120,.07)}
-.geo-sl-page #diferencia .geo-sl-pro .for,.geo-sl-page #diferencia .geo-sl-pro li{color:var(--muted-foreground)}
-.geo-sl-page #diferencia .geo-sl-pro.vr{border-top:3px solid var(--simlab-purple)}
-.geo-sl-page #diferencia .geo-sl-pro.cp{border-top:3px solid var(--simlab-yellow)}
-.geo-sl-page #diferencia .geo-sl-pick div{background:rgba(255,255,255,.9);border:1px solid var(--border);color:var(--foreground);box-shadow:0 8px 24px rgba(21,65,120,.045)}
-.geo-sl-page #diferencia .geo-sl-pick .v{color:var(--simlab-purple)}
-.geo-sl-page #diferencia .geo-sl-pick .c{color:var(--cptx)}
+/* Las fichas de producto conservan superficie clara para separar visualmente
+   los dos programas; sus acentos siguen siendo los colores propios de SimLab. */
+.geo-sl-page #diferencia .geo-sl-pro{
+  background:linear-gradient(145deg,#FFFFFF 0%,#F8FBFF 100%);
+  border:1px solid #D6E3F1;
+  color:#172B45;
+  box-shadow:0 14px 34px rgba(3,12,28,.22);
+}
+.geo-sl-page #diferencia .geo-sl-pro.vr{border-top:3px solid #6D3FD1}
+.geo-sl-page #diferencia .geo-sl-pro.cp{border-top:3px solid #E8A100}
+.geo-sl-page #diferencia .geo-sl-pro h3{color:#183458}
+.geo-sl-page #diferencia .geo-sl-pro .for{color:#526783}
+.geo-sl-page #diferencia .geo-sl-pro li{color:#33445B}
+.geo-sl-page #diferencia .geo-sl-pro.vr .geo-sl-tag{background:#6D3FD1;color:#FFFFFF}
+.geo-sl-page #diferencia .geo-sl-pro.cp .geo-sl-tag{background:#E8A100;color:#2B1D00}
+
+/* El selector sí pertenece al entorno oscuro: tarjetas elevadas,
+   texto claro y acentos de producto con contraste suficiente. */
+.geo-sl-page #diferencia .geo-sl-pick div{
+  background:linear-gradient(145deg,#142D50 0%,#0E1B33 100%);
+  border:1px solid rgba(214,231,248,.2);
+  color:#D6E7F8;
+  box-shadow:0 10px 26px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.045);
+  transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.geo-sl-page #diferencia .geo-sl-pick b{color:#F2F7FF}
+.geo-sl-page #diferencia .geo-sl-pick .v{color:#C4B0FF}
+.geo-sl-page #diferencia .geo-sl-pick .c{color:#FFD66E}
+.geo-sl-page #diferencia .geo-sl-pick div:nth-child(1){border-color:rgba(164,123,255,.42)}
+.geo-sl-page #diferencia .geo-sl-pick div:nth-child(2){border-color:rgba(247,201,72,.38)}
+.geo-sl-page #diferencia .geo-sl-pick div:nth-child(3){border-color:rgba(139,216,255,.28)}
+.geo-sl-page #diferencia .geo-sl-pick div:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(145deg,#183458 0%,#142D50 100%);
+  border-color:rgba(139,216,255,.58);
+  box-shadow:0 14px 30px rgba(0,0,0,.24),0 0 18px rgba(46,130,240,.09);
+}
+@media(prefers-reduced-motion:reduce){
+  .geo-sl-page #diferencia .geo-sl-pick div{transition:none}
+  .geo-sl-page #diferencia .geo-sl-pick div:hover{transform:none}
+}
 
 /* SimLab VR: blanco; morado reservado a detalles y jerarquía de producto. */
 .geo-sl-page #vr::before{background:linear-gradient(135deg,#FFFFFF 0%,#F8FBFF 68%,#F4F0FA 100%)}
