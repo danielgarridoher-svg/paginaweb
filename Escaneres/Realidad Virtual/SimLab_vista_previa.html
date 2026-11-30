@@ -2424,8 +2424,8 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
   linear-gradient(125deg,#080D1B 0%,#10142D 44%,#171333 72%,#0C1422 100%);
 }
 @keyframes geoSlImageDrift{
- from{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-7deg) rotateX(1deg) scale(1.055)}
- to{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-7deg) rotateX(1deg) scale(1.015)}
+ from{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-7deg) rotateX(1deg) scale(1.07)}
+ to{transform:translate3d(var(--parallax-x,0px),calc(-50% + var(--parallax-y,0px)),0) perspective(1200px) rotateY(-7deg) rotateX(1deg) scale(1.00)}
 }
 .geo-sl-interface{
  position:absolute;z-index:0;right:clamp(8px,3vw,48px);top:50%;
@@ -2434,7 +2434,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
  border:1px solid rgba(190,220,255,.22);border-radius:20px;
  opacity:.52;filter:saturate(1.08) contrast(1.08) brightness(.88);
  box-shadow:0 26px 85px rgba(0,0,0,.34),0 0 64px rgba(46,130,240,.22),0 0 42px rgba(144,45,220,.20);
- pointer-events:none;will-change:transform;animation:geoSlImageDrift 18s ease-in-out infinite alternate;
+ pointer-events:none;will-change:transform;animation:geoSlImageDrift 24s ease-in-out infinite alternate;
 }
 .geo-sl-hero:before{
  content:"";position:absolute;z-index:1;inset:-35% -15%;pointer-events:none;opacity:.55;
@@ -2481,6 +2481,8 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-hero .geo-sl-btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 10px 34px rgba(255,199,44,.3),0 0 48px rgba(255,199,44,.2)}
 .geo-sl-hero .geo-sl-btn.alt{background:rgba(255,255,255,.055);border:1px solid rgba(220,230,255,.52);color:#F7F8FC;box-shadow:inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
 .geo-sl-particles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:1}
+/* Las estrellas y destellos deben quedar sobre las capas de atmósfera, no detrás del velo oscuro. */
+.geo-sl-hero .geo-sl-particles{z-index:3;opacity:1;mix-blend-mode:screen}
 @keyframes geoSlOrbit{from{transform:rotate(-13deg) scale(1)}to{transform:rotate(347deg) scale(1)}}
 @media(hover:none){.geo-sl-hero:before{animation-duration:90s}}
 @media(prefers-reduced-motion:reduce){.geo-sl-particles{display:none}.geo-sl-hero:before{animation:none}.geo-sl-hero .geo-sl-btn{transition:none}}
