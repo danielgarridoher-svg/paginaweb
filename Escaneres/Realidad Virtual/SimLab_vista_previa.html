@@ -128,6 +128,40 @@
   --border:rgba(255,255,255,.10);
 }
 
+
+/* SimLab VR: movimiento sutil para el bloque introductorio */
+.geo-sl-page #vr .geo-sl-vr-intro{position:relative;isolation:isolate;padding:4px 0 8px}
+.geo-sl-page #vr .geo-sl-vr-intro::before{content:"";position:absolute;z-index:-1;inset:-22px -24px 0;border-radius:30px;pointer-events:none;background:radial-gradient(ellipse at 8% 8%,rgba(169,138,255,.13),transparent 38%),radial-gradient(ellipse at 92% 72%,rgba(0,184,189,.09),transparent 36%);opacity:.9;animation:geoVrAura 9s ease-in-out infinite alternate}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-prodhead{transform:translateY(0);transition:transform .45s ease,box-shadow .45s ease}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-prodhead:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(70,48,140,.16)}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-ico{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s ease}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-prodhead:hover .geo-sl-ico{transform:rotate(-7deg) scale(1.08);filter:drop-shadow(0 5px 10px rgba(109,63,209,.28))}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-card{position:relative;overflow:hidden;transform:translateY(0);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s ease,border-color .38s ease}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 20%,rgba(169,138,255,.12) 48%,transparent 76%);transform:translateX(-65%);transition:transform .65s ease,opacity .3s ease}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-card:hover{transform:translateY(-7px);border-color:rgba(169,138,255,.65);box-shadow:0 16px 34px rgba(45,54,100,.12)}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-card:hover::after{opacity:1;transform:translateX(65%)}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-card .geo-sl-ico{transition:transform .4s ease,color .4s ease}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-card:hover .geo-sl-ico{transform:translateY(-4px) scale(1.1);color:#7650D5}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-step{position:relative;border:1px solid rgba(214,227,241,.85);transition:transform .38s ease,box-shadow .38s ease,border-color .38s ease}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-step:hover{transform:translateY(-6px);border-color:rgba(169,138,255,.55);box-shadow:0 14px 30px rgba(45,54,100,.10)}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-step i{box-shadow:0 0 0 6px rgba(169,138,255,.10);transition:transform .4s ease,box-shadow .4s ease}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-step:hover i{transform:scale(1.12) rotate(8deg);box-shadow:0 0 0 9px rgba(169,138,255,.15)}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-chips{gap:10px}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-chip{border:1px solid rgba(169,138,255,.14);transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
+.geo-sl-page #vr .geo-sl-vr-intro .geo-sl-chip:hover{transform:translateY(-3px);background:#EEE8FF;box-shadow:0 7px 16px rgba(109,63,209,.13)}
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion .geo-sl-prodhead,
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion .geo-sl-card,
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion .geo-sl-step,
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion .geo-sl-chip{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.25,1)}
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion .geo-sl-card,
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion .geo-sl-step{transition-delay:var(--vr-delay,0ms)}
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion .geo-sl-chip{transition-delay:var(--vr-delay,0ms)}
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion.is-visible .geo-sl-prodhead,
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion.is-visible .geo-sl-card,
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion.is-visible .geo-sl-step,
+.geo-sl-page #vr .geo-sl-vr-intro.geo-vr-motion.is-visible .geo-sl-chip{opacity:1;transform:translateY(0)}
+@keyframes geoVrAura{from{transform:translate3d(-5px,0,0) scale(.98)}to{transform:translate3d(7px,5px,0) scale(1.02)}}
+@media(prefers-reduced-motion:reduce){.geo-sl-page #vr .geo-sl-vr-intro::before{animation:none}.geo-sl-page #vr .geo-sl-vr-intro *{transition:none!important;animation:none!important;transform:none!important}}
 </style>
 <style id="mp-zw3d-styles">
 /* ===== Bloque CSS 1 · ti-inline ===== */
@@ -2752,7 +2786,8 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 </div>
 
 <div class="mp-co">
-<section class="geo-sl-prod" id="vr"><div class="geo-sl-prodhead vrh"><div><svg class="geo-sl-ico" style="width:46px;height:46px;color:#fff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2h-3.5l-1.7-2.2a2 2 0 0 0-3.6 0L9.5 17H6a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="8.5" cy="12.5" r="1"/><circle cx="15.5" cy="12.5" r="1"/></svg></div><div><h2><span class="geo-sl-highlight">SimLab VR</span>: experiencias de realidad virtual sin programar</h2><p>Importa tu modelo, agrégale interacciones y compártelo para que se recorra con visor, PC, tableta o celular.</p></div></div>
+<section class="geo-sl-prod" id="vr"><div class="geo-sl-vr-intro">
+<div class="geo-sl-prodhead vrh"><div><svg class="geo-sl-ico" style="width:46px;height:46px;color:#fff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2h-3.5l-1.7-2.2a2 2 0 0 0-3.6 0L9.5 17H6a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="8.5" cy="12.5" r="1"/><circle cx="15.5" cy="12.5" r="1"/></svg></div><div><h2><span class="geo-sl-highlight">SimLab VR</span>: experiencias de realidad virtual sin programar</h2><p>Importa tu modelo, agrégale interacciones y compártelo para que se recorra con visor, PC, tableta o celular.</p></div></div>
 <div class="geo-sl-cards">
 <div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><h3>Capacitación y educación</h3><p>Seguridad, procesos, mantenimiento, clases y laboratorios, con práctica sin riesgos.</p></div>
 <div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg><h3>Demostración de producto</h3><p>Muestra maquinaria, equipos o mobiliario sin moverlos, donde esté tu cliente.</p></div>
@@ -2765,6 +2800,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 <div class="geo-sl-step"><i>3</i><h3>Compártelo</h3><p>Se ve con el visor gratuito de SimLab. También puedes subirlo a la nube o conectarlo a tu plataforma de capacitación.</p></div>
 </div>
 <div class="geo-sl-chips"><span class="geo-sl-chip">Meta Quest 3</span><span class="geo-sl-chip">Meta Quest 2</span><span class="geo-sl-chip">Pico</span><span class="geo-sl-chip">HTC Vive</span><span class="geo-sl-chip">PC y Mac</span><span class="geo-sl-chip">iOS y Android</span><span class="geo-sl-chip">Plataformas de capacitación (SCORM y xAPI)</span></div>
+</div>
 <span class="mp-val">Meta Quest 2 y 3 son los que Model Pro usa en demos (el 3 es el más usado); los demás son los compatibles según SimLab. Si prefieres, dejamos solo Meta Quest</span>
 <h3 style="font-size:20px;margin:30px 0 0">Ediciones de SimLab VR Studio</h3>
 <div class="geo-sl-eds n3">
@@ -2996,6 +3032,21 @@ document.querySelectorAll('img[data-ph]').forEach(function(im){
 });
 
 (function(){function show(){var h=(location.hash||'#zw3d').slice(1)||'zw3d';var anchor=h.match(/^(zw3d|zwcad)-(.+)$/);var route=anchor?anchor[1]:h;var ok=false;document.querySelectorAll('.mp-page').forEach(function(p){var on=p.dataset.page===route;p.classList.toggle('is-active',on);if(on)ok=true;});if(!ok){var hm=document.querySelector('.mp-page[data-page="inicio"]');if(hm)hm.classList.add('is-active');anchor=null;}if(anchor){requestAnimationFrame(function(){var target=document.getElementById(h);if(target)target.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});}else{window.scrollTo(0,0);}}window.addEventListener('hashchange',show);show();})();;</script>
+<script id="geo-vr-motion">
+(function(){
+ var block=document.querySelector('.geo-sl-page #vr .geo-sl-vr-intro');
+ if(!block)return;
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce||!('IntersectionObserver' in window)){block.classList.add('is-visible');return;}
+ var items=block.querySelectorAll('.geo-sl-prodhead,.geo-sl-card,.geo-sl-step,.geo-sl-chip');
+ items.forEach(function(el,i){el.style.setProperty('--vr-delay',(Math.min(i,10)*75)+'ms');});
+ block.classList.add('geo-vr-motion');
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){if(entry.isIntersecting){block.classList.add('is-visible');io.disconnect();}});
+ },{threshold:.12});
+ io.observe(block);
+})();
+</script>
 <script id="geo-ct-js">
 (function(){var f=document.getElementById('geo-ct-form');if(!f)return;var err=document.getElementById('geo-ct-err'),th=document.getElementById('geo-ct-thanks');
 var names={demo:'Quiero ver una demo',cotvr:'Cotizar SimLab VR Studio',cotcomp:'Cotizar SimLab Composer',collab:'Cotizar VR Collaboration',capacitacion:'Capacitación o curso',escuela:'Soy escuela o universidad',asesoria:'No sé cuál necesito',otro:'Otro'};
