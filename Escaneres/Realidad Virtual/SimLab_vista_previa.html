@@ -3067,6 +3067,21 @@ body{background:#F7FAFF;color:var(--sl-ink)}
 #diferencia .geo-sl-pick .v{color:#C4B5FD!important}
 #diferencia .geo-sl-pick .c{color:#FCD17A!important}
 #diferencia .geo-sl-pick>div:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.25)!important}
+
+/* Todos los elementos de la comparativa mantienen el tratamiento oscuro. */
+#diferencia .geo-sl-pro.vr .geo-sl-tag{
+  background:#6D28D9!important;color:#FFFFFF!important;border:1px solid rgba(221,214,254,.42)!important;
+}
+#diferencia .geo-sl-pro.cp .geo-sl-tag{
+  background:#B45309!important;color:#FFFFFF!important;border:1px solid rgba(253,230,138,.42)!important;
+}
+#diferencia .geo-sl-pro.vr li::before{background:#8B5CF6!important;box-shadow:0 0 11px rgba(139,92,246,.5)}
+#diferencia .geo-sl-pro.cp li::before{background:#F59E0B!important;box-shadow:0 0 11px rgba(245,158,11,.45)}
+#diferencia .geo-sl-pick>div{display:flex;flex-direction:column;justify-content:center;gap:5px}
+#diferencia .geo-sl-pick>div:nth-child(1){border-color:rgba(139,92,246,.48)!important}
+#diferencia .geo-sl-pick>div:nth-child(2){border-color:rgba(245,158,11,.45)!important}
+#diferencia .geo-sl-pick>div:nth-child(3){border-color:rgba(0,184,189,.38)!important}
+#diferencia .geo-sl-pick>div:nth-child(3){color:#D6E7F8!important}
 @media(max-width:760px){
   .geo-sl-sec,.geo-sl-prod#vr,.geo-sl-prod#composer,.geo-sl-vr-editions,.geo-sl-vr-comparison,.geo-sl-collab,.geo-sl-form{
     padding-left:22px!important;padding-right:22px!important
