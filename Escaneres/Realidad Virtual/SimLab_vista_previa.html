@@ -3160,6 +3160,65 @@ body{background:#F7FAFF;color:var(--sl-ink)}
 @media(max-width:760px){#que-es{padding:68px 22px!important}#que-es .geo-sl-ar{grid-template-columns:1fr;gap:15px}#que-es .geo-sl-ar>div{padding:24px 22px!important}}
 @media(prefers-reduced-motion:reduce){#que-es .geo-sl-ar>div{transition:none!important}#que-es .geo-sl-ar>div:hover{transform:none}}
 </style>
+<style id="simlab-vr-visual-refresh">
+/* SimLab VR Studio: contenido visual oficial + fondos claros Model Pro */
+.geo-sl-page #vr{background:var(--white);color:var(--foreground)}
+.geo-sl-page #vr .geo-sl-vr-intro{max-width:1200px;margin:0 auto;padding:clamp(28px,4vw,54px) 24px 30px}
+.geo-sl-page #vr .geo-sl-vr-intro::before{inset:0;border-radius:30px;background:radial-gradient(ellipse at 8% 12%,rgba(118,80,213,.09),transparent 38%),radial-gradient(ellipse at 92% 76%,rgba(31,111,214,.07),transparent 40%)}
+.geo-sl-page #vr .geo-sl-prodhead.vrh{background:linear-gradient(115deg,#F8FBFF 0%,#EDF5FF 58%,#F3EEFF 100%);border:1px solid var(--border);border-radius:22px;padding:clamp(24px,4vw,42px);box-shadow:0 14px 34px rgba(23,43,69,.07)}
+.geo-sl-page #vr .geo-sl-prodhead.vrh h2{color:var(--heading)}
+.geo-sl-page #vr .geo-sl-prodhead.vrh p{color:var(--muted-foreground)}
+.geo-sl-page #vr .geo-sl-prodhead.vrh .geo-sl-ico{color:#7650D5!important}
+.geo-sl-page #vr .geo-sl-vr-showcase{position:relative;overflow:hidden;isolation:isolate;margin:28px 0 38px;aspect-ratio:16/6;min-height:230px;border:1px solid rgba(118,80,213,.22);border-radius:24px;background:#101B31;box-shadow:0 18px 42px rgba(23,43,69,.14)}
+.geo-sl-page #vr .geo-sl-vr-showcase video{display:block;width:100%;height:100%;min-height:230px;object-fit:cover;object-position:center}
+.geo-sl-page #vr .geo-sl-vr-showcase::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(9,18,35,.82),transparent);pointer-events:none}
+.geo-sl-page #vr .geo-sl-vr-showcase-caption{position:absolute;z-index:1;left:clamp(20px,4vw,42px);bottom:clamp(18px,3vw,30px);display:grid;gap:7px;max-width:620px}
+.geo-sl-page #vr .geo-sl-vr-showcase-caption span{font:700 10px var(--font-mono,monospace);letter-spacing:.18em;color:#D9C9FF}
+.geo-sl-page #vr .geo-sl-vr-showcase-caption strong{color:#fff;font-size:clamp(19px,2.5vw,30px);line-height:1.18}
+.geo-sl-page #vr .geo-sl-cards{gap:18px}
+.geo-sl-page #vr .geo-sl-card{display:flex;flex-direction:column;align-items:flex-start;padding:0 0 22px;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 28px rgba(23,43,69,.06)}
+.geo-sl-page #vr .geo-sl-vr-card-media{display:block;width:100%;height:clamp(145px,17vw,205px);object-fit:cover;border-radius:17px 17px 0 0;background:var(--bg-azul-suave)}
+.geo-sl-page #vr .geo-sl-card .geo-sl-ico{margin:18px 22px 4px;color:#7650D5}
+.geo-sl-page #vr .geo-sl-card h3,.geo-sl-page #vr .geo-sl-card p{margin-left:22px;margin-right:22px}
+.geo-sl-page #vr .geo-sl-card h3{color:var(--heading)}
+.geo-sl-page #vr .geo-sl-card p{color:var(--muted-foreground)}
+.geo-sl-page #vr .geo-sl-steps{gap:18px;margin-top:38px}
+.geo-sl-page #vr .geo-sl-step{overflow:hidden;padding:0 0 22px;background:#F8FBFF;border:1px solid var(--border);border-radius:18px}
+.geo-sl-page #vr .geo-sl-vr-step-media{display:block;width:100%;height:clamp(140px,16vw,190px);object-fit:cover;background:#EAF3FF}
+.geo-sl-page #vr .geo-sl-step i{display:inline-grid;margin:18px 20px 8px;place-items:center}
+.geo-sl-page #vr .geo-sl-step h3,.geo-sl-page #vr .geo-sl-step p{margin-left:22px;margin-right:22px}
+.geo-sl-page #vr .geo-sl-step h3{color:var(--heading)}
+.geo-sl-page #vr .geo-sl-step p{color:var(--muted-foreground)}
+.geo-sl-page #vr .geo-sl-chip{background:#F3EEFF;color:#6042A8;border-color:rgba(118,80,213,.2)}
+.geo-sl-page #vr .geo-sl-chip:hover{background:#EAE2FF}
+.geo-sl-vr-editions{background:linear-gradient(115deg,#FFFFFF 0%,#F8FBFF 55%,#F1EDFF 100%);color:var(--foreground);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.geo-sl-vr-editions::before,.geo-sl-vr-editions::after{border-color:rgba(118,80,213,.13)}
+.geo-sl-vr-editions .geo-sl-eyebrow{color:#6042A8;background:#F3EEFF;border-color:rgba(118,80,213,.25);text-shadow:none;box-shadow:none}
+.geo-sl-vr-editions-intro h2{color:var(--heading)}
+.geo-sl-vr-editions-intro h2 span{background:linear-gradient(100deg,#7650D5,#1F6FD6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.geo-sl-vr-editions-intro p{color:var(--muted-foreground)}
+.geo-sl-vr-edition-picker{align-items:stretch}
+.geo-sl-vr-edition{padding:0 0 22px;gap:12px;min-height:0;background:#fff;border:1px solid var(--border);color:var(--foreground);box-shadow:0 12px 30px rgba(23,43,69,.07)}
+.geo-sl-vr-edition-media{display:block;width:100%;height:clamp(145px,16vw,190px);object-fit:cover;border-radius:17px 17px 0 0;background:#EAF3FF}
+.geo-sl-vr-edition>strong,.geo-sl-vr-edition>.edition-short,.geo-sl-vr-edition .edition-expanded{margin-left:22px;margin-right:22px}
+.geo-sl-vr-edition>strong{margin-top:7px;color:var(--heading)!important}
+.geo-sl-vr-edition .edition-short{color:var(--muted-foreground)!important}
+.geo-sl-vr-edition .edition-expanded{border-color:var(--border)}
+.geo-sl-vr-edition .edition-detail-kicker,.geo-sl-vr-edition .edition-detail-fit>span{color:#7650D5!important}
+.geo-sl-vr-edition .edition-description,.geo-sl-vr-edition .edition-detail-fit strong{color:var(--foreground)!important}
+.geo-sl-vr-edition .edition-detail-fit{border-color:var(--border)}
+.geo-sl-vr-edition:hover{border-color:rgba(118,80,213,.55);box-shadow:0 18px 36px rgba(70,48,140,.12)}
+.geo-sl-vr-edition.is-active{border-color:#7650D5;background:#F8F5FF;box-shadow:0 16px 36px rgba(70,48,140,.13),0 0 0 1px rgba(118,80,213,.16)}
+.geo-sl-vr-edition:focus-visible{outline:2px solid #7650D5}
+@media(max-width:760px){
+ .geo-sl-page #vr .geo-sl-vr-intro{padding-left:16px;padding-right:16px}
+ .geo-sl-page #vr .geo-sl-vr-showcase{aspect-ratio:4/3;min-height:210px}
+ .geo-sl-page #vr .geo-sl-vr-showcase video{min-height:210px}
+ .geo-sl-page #vr .geo-sl-vr-card-media,.geo-sl-page #vr .geo-sl-vr-step-media,.geo-sl-vr-edition-media{height:190px}
+ .geo-sl-vr-edition-picker{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.geo-sl-page #vr .geo-sl-vr-showcase video{animation:none}}
+</style>
 </head>
 <body><div class="mp-wrap">
 <header class="mp-header">
@@ -3259,16 +3318,22 @@ body{background:#F7FAFF;color:var(--sl-ink)}
 <div class="mp-co">
 <section class="geo-sl-prod" id="vr"><div class="geo-sl-vr-intro">
 <div class="geo-sl-prodhead vrh"><div><svg class="geo-sl-ico" style="width:46px;height:46px;color:#fff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2h-3.5l-1.7-2.2a2 2 0 0 0-3.6 0L9.5 17H6a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="8.5" cy="12.5" r="1"/><circle cx="15.5" cy="12.5" r="1"/></svg></div><div><h2><span class="geo-sl-highlight">SimLab VR</span>: experiencias de realidad virtual sin programar</h2><p>Importa tu modelo, agrégale interacciones y compártelo para que se recorra con visor, PC, tableta o celular.</p></div></div>
+<div class="geo-sl-vr-showcase" aria-label="Vista de SimLab VR Studio">
+  <video autoplay muted loop playsinline preload="metadata" poster="https://www.simlab-soft.com/Simlabimages/vrstudio/2023/laptop.png">
+    <source src="https://www.simlab-soft.com/Simlabimages/vrstudio/2023/VRStudio-Highlight2.mp4" type="video/mp4">
+  </video>
+  <div class="geo-sl-vr-showcase-caption"><span>SIMLAB VR STUDIO</span><strong>Del modelo 3D a una experiencia interactiva</strong></div>
+</div>
 <div class="geo-sl-cards">
-<div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><h3>Capacitación y educación</h3><p>Seguridad, procesos, mantenimiento, clases y laboratorios, con práctica sin riesgos.</p></div>
-<div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg><h3>Demostración de producto</h3><p>Muestra maquinaria, equipos o mobiliario sin moverlos, donde esté tu cliente.</p></div>
-<div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg><h3>Recorridos y presentaciones</h3><p>Instalaciones, proyectos o aulas que se recorren a escala real.</p></div>
-<div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><h3>Revisión de diseño</h3><p>Revisa un modelo a tamaño real antes de fabricarlo.</p></div>
+<div class="geo-sl-card"><img class="geo-sl-vr-card-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/2024/a2.png" alt="Escenario de capacitación vocacional creado con SimLab VR" loading="lazy"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><h3>Capacitación y educación</h3><p>Seguridad, procesos, mantenimiento, clases y laboratorios, con práctica sin riesgos.</p></div>
+<div class="geo-sl-card"><img class="geo-sl-vr-card-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/1.png" alt="Objetos interactivos en SimLab VR Studio" loading="lazy"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg><h3>Demostración de producto</h3><p>Muestra maquinaria, equipos o mobiliario sin moverlos, donde esté tu cliente.</p></div>
+<div class="geo-sl-card"><img class="geo-sl-vr-card-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/4.png" alt="Diseño de iluminación y entorno de una escena 3D" loading="lazy"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg><h3>Recorridos y presentaciones</h3><p>Instalaciones, proyectos o aulas que se recorren a escala real.</p></div>
+<div class="geo-sl-card"><img class="geo-sl-vr-card-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/2.png" alt="Importación de formatos de modelos 3D" loading="lazy"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><h3>Revisión de diseño</h3><p>Revisa un modelo a tamaño real antes de fabricarlo.</p></div>
 </div>
 <div class="geo-sl-steps">
-<div class="geo-sl-step"><i>1</i><h3>Importa tu modelo</h3><p>Desde tu CAD o un escaneo 3D: más de 30 formatos, como STEP, SolidWorks, Inventor, Rhino, STL u OBJ.</p></div>
-<div class="geo-sl-step"><i>2</i><h3>Agrega interacción</h3><p>Define qué pasa cuando la persona toca, mueve o responde, de forma visual y sin escribir código.</p></div>
-<div class="geo-sl-step"><i>3</i><h3>Compártelo</h3><p>Se ve con el visor gratuito de SimLab. También puedes subirlo a la nube o conectarlo a tu plataforma de capacitación.</p></div>
+<div class="geo-sl-step"><img class="geo-sl-vr-step-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/2.png" alt="Importación de modelos 3D" loading="lazy"><i>1</i><h3>Importa tu modelo</h3><p>Desde tu CAD o un escaneo 3D: más de 30 formatos, como STEP, SolidWorks, Inventor, Rhino, STL u OBJ.</p></div>
+<div class="geo-sl-step"><img class="geo-sl-vr-step-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/10.png" alt="Creación visual de lógica e interacciones" loading="lazy"><i>2</i><h3>Agrega interacción</h3><p>Define qué pasa cuando la persona toca, mueve o responde, de forma visual y sin escribir código.</p></div>
+<div class="geo-sl-step"><img class="geo-sl-vr-step-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/2023/Asset%2017.png" alt="Visualización de experiencias con SimLab VR Viewer" loading="lazy"><i>3</i><h3>Compártelo</h3><p>Se ve con el visor gratuito de SimLab. También puedes subirlo a la nube o conectarlo a tu plataforma de capacitación.</p></div>
 </div>
 <div class="geo-sl-chips"><span class="geo-sl-chip">Meta Quest 3</span><span class="geo-sl-chip">Meta Quest 2</span><span class="geo-sl-chip">Pico</span><span class="geo-sl-chip">HTC Vive</span><span class="geo-sl-chip">PC y Mac</span><span class="geo-sl-chip">iOS y Android</span><span class="geo-sl-chip">Plataformas de capacitación (SCORM y xAPI)</span></div>
 </div>
@@ -3277,9 +3342,9 @@ body{background:#F7FAFF;color:var(--sl-ink)}
 <div class="geo-sl-vr-editions-inner">
 <div class="geo-sl-vr-editions-intro"><span class="geo-sl-eyebrow">ENCUENTRA TU NIVEL</span><h2 id="vr-editions-title">Ediciones de <span>SimLab VR Studio</span></h2><p>Conoce las funciones de cada edición y encuentra la que corresponde a tus proyectos.</p></div>
 <div class="geo-sl-vr-edition-picker" aria-label="Ediciones de SimLab VR Studio">
-<article class="geo-sl-vr-edition"><strong>Free</strong><span class="edition-short">Conoce y crea tus primeras experiencias</span><div class="edition-expanded"><span class="edition-detail-kicker">QUÉ INCLUYE</span><span class="edition-description">Para empezar: construyes escenas y experiencias VR, importas modelos y agregas cuestionarios. Las experiencias llevan marca de agua.</span><div class="edition-detail-fit"><span>IDEAL PARA</span><strong class="edition-fit">Explorar SimLab VR y crear experiencias iniciales</strong></div></div></article>
-<article class="geo-sl-vr-edition"><strong>Pro</strong><span class="edition-short">Desarrolla y comparte proyectos profesionales</span><div class="edition-expanded"><span class="edition-detail-kicker">QUÉ INCLUYE</span><span class="edition-description">Para uso profesional: sin marca de agua, exportas, conectas con plataformas de capacitación y usas física y realidad mixta.</span><div class="edition-detail-fit"><span>IDEAL PARA</span><strong class="edition-fit">Desarrollar experiencias profesionales y capacitación</strong></div></div></article>
-<article class="geo-sl-vr-edition"><strong>Ultimate</strong><span class="edition-short">Integra herramientas avanzadas e interacción</span><div class="edition-expanded"><span class="edition-detail-kicker">QUÉ INCLUYE</span><span class="edition-description">Todo lo de Pro, más comandos de voz, gestos de mano, IA, ensamble y desensamble, y scripting.</span><div class="edition-detail-fit"><span>IDEAL PARA</span><strong class="edition-fit">Crear experiencias inmersivas con interacciones avanzadas</strong></div></div></article>
+<article class="geo-sl-vr-edition"><img class="geo-sl-vr-edition-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/3.png" alt="Biblioteca de modelos 3D de SimLab VR Studio" loading="lazy"><strong>Free</strong><span class="edition-short">Conoce y crea tus primeras experiencias</span><div class="edition-expanded"><span class="edition-detail-kicker">QUÉ INCLUYE</span><span class="edition-description">Para empezar: construyes escenas y experiencias VR, importas modelos y agregas cuestionarios. Las experiencias llevan marca de agua.</span><div class="edition-detail-fit"><span>IDEAL PARA</span><strong class="edition-fit">Explorar SimLab VR y crear experiencias iniciales</strong></div></div></article>
+<article class="geo-sl-vr-edition"><img class="geo-sl-vr-edition-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/9.png" alt="Integración de experiencias VR con LMS y LRS" loading="lazy"><strong>Pro</strong><span class="edition-short">Desarrolla y comparte proyectos profesionales</span><div class="edition-expanded"><span class="edition-detail-kicker">QUÉ INCLUYE</span><span class="edition-description">Para uso profesional: sin marca de agua, exportas, conectas con plataformas de capacitación y usas física y realidad mixta.</span><div class="edition-detail-fit"><span>IDEAL PARA</span><strong class="edition-fit">Desarrollar experiencias profesionales y capacitación</strong></div></div></article>
+<article class="geo-sl-vr-edition"><img class="geo-sl-vr-edition-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/10.png" alt="Lógica e interacciones avanzadas en VR Studio" loading="lazy"><strong>Ultimate</strong><span class="edition-short">Integra herramientas avanzadas e interacción</span><div class="edition-expanded"><span class="edition-detail-kicker">QUÉ INCLUYE</span><span class="edition-description">Todo lo de Pro, más comandos de voz, gestos de mano, IA, ensamble y desensamble, y scripting.</span><div class="edition-detail-fit"><span>IDEAL PARA</span><strong class="edition-fit">Crear experiencias inmersivas con interacciones avanzadas</strong></div></div></article>
 </div>
 </div></section>
 <section class="geo-sl-vr-comparison" aria-labelledby="vr-comparison-title"><div class="geo-sl-vr-comparison-inner"><h2 class="geo-sl-cmph" id="vr-comparison-title">Comparativa de ediciones de SimLab VR Studio</h2>
