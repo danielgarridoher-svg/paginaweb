@@ -2986,6 +2986,95 @@ body{background:#F7FAFF;color:var(--sl-ink)}
 .geo-sl-page #diferencia .geo-sl-pick>div:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(31,54,91,.11)!important}
 @media(prefers-reduced-motion:reduce){.geo-sl-page #diferencia .geo-sl-pro,.geo-sl-page #diferencia .geo-sl-pick>div{transition:none!important}.geo-sl-page #diferencia .geo-sl-pro:hover,.geo-sl-page #diferencia .geo-sl-pick>div:hover{transform:none!important}}
 </style>
+<style id="simlab-layout-rhythm-fix">
+/* Secciones a ancho completo: el contenido conserva un eje legible y centrado. */
+.mp-wrap{overflow-x:clip}
+.mp-co:has(> .geo-sl-sec),
+.mp-co:has(> .geo-sl-prod),
+.mp-co:has(> .geo-sl-collab),
+.mp-co:has(> .geo-sl-form){width:100%;max-width:none;padding-left:0;padding-right:0;box-sizing:border-box}
+.geo-sl-sec,
+.geo-sl-prod,
+.geo-sl-collab,
+.geo-sl-form,
+.geo-sl-vr-editions,
+.geo-sl-vr-comparison,
+.geo-sl-composer-editions{
+  position:relative;isolation:isolate;box-sizing:border-box;
+  width:100vw;max-width:100vw;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+}
+.geo-sl-sec{
+  padding:clamp(68px,7.5vw,108px) max(24px,calc((100vw - 1200px)/2 + 32px))!important;
+}
+.geo-sl-prod#vr,.geo-sl-prod#composer{
+  margin-top:0!important;
+  padding:clamp(64px,7vw,96px) max(24px,calc((100vw - 1200px)/2 + 32px))!important;
+}
+.geo-sl-vr-editions,.geo-sl-composer-editions{
+  padding:clamp(64px,7vw,96px) max(24px,calc((100vw - 1200px)/2 + 32px))!important;
+}
+.geo-sl-vr-comparison{
+  padding:clamp(60px,7vw,92px) max(24px,calc((100vw - 1200px)/2 + 32px))!important;
+}
+.geo-sl-collab{
+  padding:clamp(68px,7.5vw,100px) max(24px,calc((100vw - 1200px)/2 + 32px))!important;
+}
+.geo-sl-form{
+  padding:clamp(60px,7vw,88px) max(24px,calc((100vw - 1160px)/2 + 24px))!important;
+}
+/* Comparativa: bloque claro independiente, con acentos propios de cada producto. */
+#diferencia{
+  background:
+    radial-gradient(ellipse 38% 70% at 5% 85%,rgba(139,92,246,.12),transparent 72%),
+    radial-gradient(ellipse 38% 70% at 95% 12%,rgba(245,158,11,.13),transparent 72%),
+    linear-gradient(125deg,#FFFFFF 0%,#F8FBFF 54%,#EDF3FF 100%)!important;
+  color:#172B45!important;
+}
+#diferencia h2{color:#172B45!important}
+#diferencia .geo-sl-sub{color:#526783!important;max-width:760px}
+#diferencia .geo-sl-two{gap:22px}
+#diferencia .geo-sl-pro{
+  min-height:100%;box-sizing:border-box;
+  background:rgba(255,255,255,.94)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 16px 38px rgba(31,54,91,.09),inset 0 1px rgba(255,255,255,.95)!important;
+}
+#diferencia .geo-sl-pro.vr{border:1px solid #DDD6FE!important;border-top:4px solid #8B5CF6!important}
+#diferencia .geo-sl-pro.cp{border:1px solid #FDE68A!important;border-top:4px solid #F59E0B!important}
+#diferencia .geo-sl-pro.vr h3{color:#6D28D9!important}
+#diferencia .geo-sl-pro.cp h3{color:#B45309!important}
+#diferencia .geo-sl-pro .for,#diferencia .geo-sl-pro li{color:#33445B!important}
+#diferencia .geo-sl-pick{gap:16px;margin-top:28px}
+#diferencia .geo-sl-pick>div{
+  min-height:100%;box-sizing:border-box;
+  background:#FFFFFF!important;color:#33445B!important;
+  border:1px solid #DCE6F2!important;border-radius:18px!important;
+  box-shadow:0 12px 28px rgba(31,54,91,.07)!important;
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+#diferencia .geo-sl-pick>div:nth-child(1){border-left:4px solid #8B5CF6!important}
+#diferencia .geo-sl-pick>div:nth-child(2){border-left:4px solid #F59E0B!important}
+#diferencia .geo-sl-pick>div:nth-child(3){border-left:4px solid #00B8BD!important}
+#diferencia .geo-sl-pick b{color:#172B45!important}
+#diferencia .geo-sl-pick .v{color:#6D28D9!important}
+#diferencia .geo-sl-pick .c{color:#B45309!important}
+#diferencia .geo-sl-pro:hover,#diferencia .geo-sl-pick>div:hover{
+  transform:translateY(-5px);box-shadow:0 22px 42px rgba(31,54,91,.13)!important
+}
+@media(max-width:760px){
+  .geo-sl-sec,.geo-sl-prod#vr,.geo-sl-prod#composer,.geo-sl-vr-editions,.geo-sl-vr-comparison,.geo-sl-collab,.geo-sl-form{
+    padding-left:22px!important;padding-right:22px!important
+  }
+  #diferencia .geo-sl-two{grid-template-columns:1fr;gap:16px}
+  #diferencia .geo-sl-pick{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  #diferencia .geo-sl-pro,#diferencia .geo-sl-pick>div{transition:none!important}
+  #diferencia .geo-sl-pro:hover,#diferencia .geo-sl-pick>div:hover{transform:none!important}
+}
+</style>
 </head>
 <body><div class="mp-wrap">
 <header class="mp-header">
