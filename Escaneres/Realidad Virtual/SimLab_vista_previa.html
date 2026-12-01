@@ -2567,7 +2567,7 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-page #diferencia .geo-sl-highlight:nth-of-type(2){background-image:linear-gradient(100deg,#FFE08A 0%,#FFF0BD 100%)}
 
 /* VR Studio: morado SimLab en iconografía, pasos, ediciones y comparativa. */
-.geo-sl-page #vr::before{background:linear-gradient(135deg,#FFFFFF 0%,#F8F6FF 58%,#F1EBFF 100%)}
+.geo-sl-page #vr::before{background:linear-gradient(115deg,#FFFFFF 0%,#F7FAFF 48%,#EAF3FF 100%)}
 .geo-sl-page #vr .geo-sl-prodhead{border-left-color:var(--vr)}
 .geo-sl-page #vr .geo-sl-prodhead .geo-sl-ico,
 .geo-sl-page #vr .geo-sl-card .geo-sl-ico{color:var(--vr)!important}
@@ -2622,13 +2622,15 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 .geo-sl-page #contacto-simlab .geo-sl-formbox h2{color:var(--heading)}
 .geo-sl-page #contacto-simlab .geo-sl-formbox p{color:var(--muted-foreground)}
 
-/* Encabezados de producto: navy Model Pro; color SimLab en una línea de acento. */
-.geo-sl-prodhead.vrh{background:linear-gradient(110deg,var(--dark-bg),var(--secondary) 72%,#173D69);border-left:4px solid var(--simlab-purple);color:#FFFFFF}
+/* Encabezados de producto: VR en variante clara; Composer conserva navy. */
+.geo-sl-page #vr .geo-sl-prodhead.vrh{background:linear-gradient(115deg,#FFFFFF 0%,#F8FBFF 58%,#EAF3FF 100%);border:1px solid #D6E3F1;border-left:4px solid var(--vr);color:#172B45;box-shadow:0 12px 30px rgba(21,65,120,.07)}
+.geo-sl-page #vr .geo-sl-prodhead.vrh .geo-sl-ico{color:var(--vr)!important}
+.geo-sl-page #vr .geo-sl-prodhead.vrh h2{color:#183458}
+.geo-sl-page #vr .geo-sl-prodhead.vrh p{color:#526783;opacity:1}
 .geo-sl-prodhead.cph{background:linear-gradient(110deg,var(--dark-bg),var(--secondary) 72%,#173D69);border-left:4px solid var(--simlab-yellow);color:#FFFFFF}
 .geo-sl-prodhead.cph .geo-sl-ico{color:var(--simlab-yellow)!important}
-.geo-sl-prodhead.vrh .geo-sl-ico{color:#D8C1FF!important}
-.geo-sl-prodhead.cph h2,.geo-sl-prodhead.vrh h2{color:#FFFFFF}
-.geo-sl-prodhead.cph p,.geo-sl-prodhead.vrh p{color:var(--on-dark-desc)}
+.geo-sl-prodhead.cph h2{color:#FFFFFF}
+.geo-sl-prodhead.cph p{color:var(--on-dark-desc)}
 </style>
 
 <style id="geo-sl-floating-navigation">
