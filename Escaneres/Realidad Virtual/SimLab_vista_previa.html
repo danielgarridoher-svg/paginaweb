@@ -2942,6 +2942,54 @@ body{background:#F7FAFF;color:var(--sl-ink)}
 #diferencia .geo-sl-sub{color:#D6E7F8!important;max-width:760px}
 #diferencia .geo-sl-two{gap:22px}
 #diferencia .geo-sl-pro{
+  position:relative;overflow:hidden;cursor:pointer;outline:none;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,filter .35s ease!important;
+}
+#diferencia .geo-sl-pro::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.10) 48%,transparent 72%);
+  transform:translateX(-115%);transition:opacity .3s ease;
+}
+#diferencia .geo-sl-pro.vr:hover,
+#diferencia .geo-sl-pro.vr:focus-visible,
+#diferencia .geo-sl-pro.vr.is-selected{
+  border-color:rgba(167,139,250,.78)!important;
+  box-shadow:0 0 0 1px rgba(139,92,246,.24),0 0 28px rgba(139,92,246,.26),0 22px 48px rgba(0,0,0,.32),inset 0 0 28px rgba(139,92,246,.08)!important;
+  transform:translateY(-7px);
+}
+#diferencia .geo-sl-pro.cp:hover,
+#diferencia .geo-sl-pro.cp:focus-visible,
+#diferencia .geo-sl-pro.cp.is-selected{
+  border-color:rgba(245,158,11,.78)!important;
+  box-shadow:0 0 0 1px rgba(245,158,11,.22),0 0 28px rgba(245,158,11,.22),0 22px 48px rgba(0,0,0,.32),inset 0 0 28px rgba(245,158,11,.07)!important;
+  transform:translateY(-7px);
+}
+#diferencia .geo-sl-pro:hover::after,
+#diferencia .geo-sl-pro.is-selected::after{opacity:1;animation:simlabCardSweep .9s ease}
+@keyframes simlabCardSweep{to{transform:translateX(115%)}}
+#diferencia .geo-sl-pro:focus-visible{outline:2px solid rgba(214,227,241,.85);outline-offset:4px}
+#diferencia .geo-sl-pick>div{
+  position:relative;overflow:hidden;cursor:default;
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s ease,border-color .32s ease,filter .32s ease!important;
+}
+#diferencia .geo-sl-pick>div::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;
+  transform:scaleX(.15);transform-origin:left;opacity:0;
+  transition:transform .32s ease,opacity .32s ease;
+}
+#diferencia .geo-sl-pick>div:nth-child(1)::after{background:linear-gradient(90deg,#8B5CF6,transparent)}
+#diferencia .geo-sl-pick>div:nth-child(2)::after{background:linear-gradient(90deg,#F59E0B,transparent)}
+#diferencia .geo-sl-pick>div:nth-child(3)::after{background:linear-gradient(90deg,#00B8BD,transparent)}
+#diferencia .geo-sl-pick>div:nth-child(1):hover{border-color:rgba(139,92,246,.72)!important;box-shadow:0 0 24px rgba(139,92,246,.18),0 18px 36px rgba(0,0,0,.27)!important}
+#diferencia .geo-sl-pick>div:nth-child(2):hover{border-color:rgba(245,158,11,.72)!important;box-shadow:0 0 24px rgba(245,158,11,.16),0 18px 36px rgba(0,0,0,.27)!important}
+#diferencia .geo-sl-pick>div:nth-child(3):hover{border-color:rgba(0,184,189,.68)!important;box-shadow:0 0 24px rgba(0,184,189,.15),0 18px 36px rgba(0,0,0,.27)!important}
+#diferencia .geo-sl-pick>div:hover{transform:translateY(-7px) scale(1.015);filter:brightness(1.08)}
+#diferencia .geo-sl-pick>div:hover::after{transform:scaleX(1);opacity:1}
+@media(hover:none){
+  #diferencia .geo-sl-pick>div:active{transform:scale(.985);filter:brightness(1.12)}
+}
+
+#diferencia .geo-sl-pro{
   min-height:100%;box-sizing:border-box;color:#F4F6F9!important;
   background:linear-gradient(145deg,rgba(24,45,76,.96),rgba(14,27,51,.96))!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
@@ -3557,6 +3605,30 @@ f.hidden=true;th.hidden=false;document.getElementById('geo-ct-again').addEventLi
 </script>
 
 
+<script>
+(function(){
+ const cards=[...document.querySelectorAll('#diferencia .geo-sl-pro')];
+ cards.forEach((card,index)=>{
+  card.setAttribute('role','button');
+  card.setAttribute('tabindex','0');
+  card.setAttribute('aria-pressed','false');
+  card.setAttribute('aria-label','Seleccionar '+(index===0?'SimLab VR Studio':'SimLab Composer'));
+ });
+ function selectCard(card){
+  cards.forEach(item=>{
+   const selected=item===card;
+   item.classList.toggle('is-selected',selected);
+   item.setAttribute('aria-pressed',String(selected));
+  });
+ }
+ cards.forEach(card=>{
+  card.addEventListener('click',()=>selectCard(card));
+  card.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCard(card)}
+  });
+ });
+})();
+</script>
 <script>
 (function(){
  const nav=document.getElementById('geoSlFloatNav');if(!nav)return;
