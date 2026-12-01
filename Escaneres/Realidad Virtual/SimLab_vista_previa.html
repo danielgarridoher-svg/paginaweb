@@ -2756,6 +2756,66 @@ body.mp-novals .geo-vid:not([data-yt*="http"]){display:none}
 @media(max-width:760px){.geo-sl-vr-edition-picker{grid-template-columns:1fr}.geo-sl-vr-edition{min-height:0}.geo-sl-vr-edition.is-active{min-height:0}}
 @media(prefers-reduced-motion:reduce){.geo-sl-vr-editions::before,.geo-sl-vr-editions::after{animation:none}.geo-sl-vr-edition,.geo-sl-vr-edition::after{transition:none}.geo-sl-vr-edition-detail{animation:none}}
 </style>
+
+<style id="simlab-diferencia-brand-palette">
+/* Identidad cromática SimLab aplicada únicamente al bloque comparativo.
+   Se conserva el fondo navy Model Pro, el contenido y la composición. */
+.geo-sl-page #diferencia{
+  --diff-vr:#8B5CF6;
+  --diff-vr-deep:#7C3AED;
+  --diff-vr-dark:#6D28D9;
+  --diff-vr-soft:#F5F3FF;
+  --diff-vr-border:#DDD6FE;
+  --diff-cp:#F59E0B;
+  --diff-cp-deep:#D97706;
+  --diff-cp-dark:#B45309;
+  --diff-cp-soft:#FFFBEB;
+  --diff-cp-border:#FDE68A;
+}
+.geo-sl-page #diferencia h2 .geo-sl-highlight:first-child{
+  background-image:linear-gradient(100deg,#6D28D9 0%,#8B5CF6 100%)!important;
+}
+.geo-sl-page #diferencia h2 .geo-sl-highlight:nth-child(2){
+  background-image:linear-gradient(100deg,#B45309 0%,#D97706 50%,#F59E0B 100%)!important;
+}
+.geo-sl-page #diferencia .geo-sl-pro.vr{
+  border:1px solid rgba(139,92,246,.58);
+  border-top:3px solid #8B5CF6;
+  box-shadow:0 14px 34px rgba(0,0,0,.18),0 0 26px rgba(139,92,246,.10),inset 0 1px rgba(255,255,255,.10);
+}
+.geo-sl-page #diferencia .geo-sl-pro.cp{
+  border:1px solid rgba(245,158,11,.52);
+  border-top:3px solid #F59E0B;
+  box-shadow:0 14px 34px rgba(0,0,0,.18),0 0 26px rgba(245,158,11,.09),inset 0 1px rgba(255,255,255,.10);
+}
+.geo-sl-page #diferencia .geo-sl-pro.vr h3{
+  background:linear-gradient(100deg,#C4B5FD 0%,#A78BFA 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.geo-sl-page #diferencia .geo-sl-pro.cp h3{
+  background:linear-gradient(100deg,#FCD34D 0%,#F59E0B 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.geo-sl-page #diferencia .geo-sl-pro.vr .geo-sl-tag{
+  background:#7C3AED;color:#FFFFFF;border:1px solid rgba(221,214,254,.35);
+}
+.geo-sl-page #diferencia .geo-sl-pro.cp .geo-sl-tag{
+  background:#D97706;color:#FFFFFF;border:1px solid rgba(253,230,138,.45);
+}
+.geo-sl-page #diferencia .geo-sl-pro.vr li::before{
+  background:#8B5CF6;box-shadow:0 0 10px rgba(139,92,246,.48);
+}
+.geo-sl-page #diferencia .geo-sl-pro.cp li::before{
+  background:#F59E0B;box-shadow:0 0 10px rgba(245,158,11,.42);
+}
+.geo-sl-page #diferencia .geo-sl-pick div:nth-child(1){border-color:rgba(139,92,246,.52)}
+.geo-sl-page #diferencia .geo-sl-pick div:nth-child(2){border-color:rgba(245,158,11,.48)}
+.geo-sl-page #diferencia .geo-sl-pick .v{color:#C4B5FD}
+.geo-sl-page #diferencia .geo-sl-pick .c{color:#FCD34D}
+.geo-sl-page #diferencia .geo-sl-pick div:nth-child(1):hover{border-color:#8B5CF6;box-shadow:0 14px 30px rgba(139,92,246,.14)}
+.geo-sl-page #diferencia .geo-sl-pick div:nth-child(2):hover{border-color:#F59E0B;box-shadow:0 14px 30px rgba(245,158,11,.12)}
+</style>
+
 </head>
 <body><div class="mp-wrap">
 <header class="mp-header">
