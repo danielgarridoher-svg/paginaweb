@@ -3161,67 +3161,50 @@ body{background:#F7FAFF;color:var(--sl-ink)}
 @media(prefers-reduced-motion:reduce){#que-es .geo-sl-ar>div{transition:none!important}#que-es .geo-sl-ar>div:hover{transform:none}}
 </style>
 <style id="simlab-vr-visual-refresh">
-/* SimLab VR: jerarquía visual ligera, con medios como acento */
-.geo-sl-page #vr{background:var(--white);color:var(--foreground)}
-.geo-sl-page #vr .geo-sl-vr-intro{max-width:1200px;margin:0 auto;padding:clamp(24px,3vw,38px) 24px 20px}
-.geo-sl-page #vr .geo-sl-vr-intro::before{inset:0;border-radius:24px;background:radial-gradient(ellipse at 8% 12%,rgba(118,80,213,.06),transparent 38%),radial-gradient(ellipse at 92% 76%,rgba(31,111,214,.05),transparent 40%)}
-.geo-sl-page #vr .geo-sl-prodhead.vrh{background:#F8FBFF;border:1px solid var(--border);border-radius:18px;padding:clamp(20px,3vw,30px);box-shadow:0 6px 18px rgba(23,43,69,.045)}
-.geo-sl-page #vr .geo-sl-prodhead.vrh h2{color:var(--heading)}
-.geo-sl-page #vr .geo-sl-prodhead.vrh p{color:var(--muted-foreground)}
-.geo-sl-page #vr .geo-sl-prodhead.vrh .geo-sl-ico{color:#7650D5!important}
-.geo-sl-page #vr .geo-sl-vr-showcase{position:relative;overflow:hidden;isolation:isolate;margin:22px 0 30px;aspect-ratio:16/5;min-height:185px;max-height:380px;border-radius:20px;background:#101B31}
-.geo-sl-page #vr .geo-sl-vr-showcase video{display:block;width:100%;height:100%;min-height:185px;max-height:380px;object-fit:cover;object-position:center}
-.geo-sl-page #vr .geo-sl-vr-showcase::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(0deg,rgba(9,18,35,.72),transparent);pointer-events:none}
+/* SimLab VR: una pieza audiovisual protagonista y contenido limpio */
+.geo-sl-prod#vr{background:#F7FAFF!important;color:#172B45!important;padding:clamp(42px,5vw,68px) 0!important}
+.geo-sl-page #vr .geo-sl-vr-intro{max-width:1180px;margin:0 auto;padding:0 24px 10px;isolation:isolate}
+.geo-sl-page #vr .geo-sl-vr-intro::before{display:none}
+.geo-sl-page #vr .geo-sl-prodhead.vrh{display:flex;align-items:center;gap:20px;background:#FFFFFF;border:1px solid #DCE6F2;border-radius:18px;padding:clamp(22px,3vw,34px);box-shadow:0 5px 18px rgba(23,43,69,.045)}
+.geo-sl-page #vr .geo-sl-prodhead.vrh h2{color:#172B45}
+.geo-sl-page #vr .geo-sl-prodhead.vrh p{color:#526783}
+.geo-sl-page #vr .geo-sl-prodhead.vrh .geo-sl-ico{color:#7650D5!important;width:42px;height:42px}
+.geo-sl-page #vr .geo-sl-vr-showcase{position:relative;overflow:hidden;isolation:isolate;margin:22px 0 34px;aspect-ratio:16/6;min-height:210px;max-height:390px;border-radius:18px;background:#101B31}
+.geo-sl-page #vr .geo-sl-vr-showcase video{display:block;width:100%;height:100%;min-height:210px;max-height:390px;object-fit:cover;object-position:center}
+.geo-sl-page #vr .geo-sl-vr-showcase::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(0deg,rgba(9,18,35,.68),transparent);pointer-events:none}
 .geo-sl-page #vr .geo-sl-vr-showcase-caption{position:absolute;z-index:1;left:clamp(18px,3vw,32px);bottom:clamp(16px,2vw,24px);display:grid;gap:5px;max-width:560px}
 .geo-sl-page #vr .geo-sl-vr-showcase-caption span{font:700 9px var(--font-mono,monospace);letter-spacing:.16em;color:#D9C9FF}
 .geo-sl-page #vr .geo-sl-vr-showcase-caption strong{color:#fff;font-size:clamp(17px,2vw,24px);line-height:1.2}
-.geo-sl-page #vr .geo-sl-cards{gap:14px}
-.geo-sl-page #vr .geo-sl-card{display:flex;flex-direction:column;align-items:flex-start;padding:0 0 17px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 5px 16px rgba(23,43,69,.045)}
-.geo-sl-page #vr .geo-sl-vr-card-media{display:block;width:100%;height:clamp(105px,11vw,138px);object-fit:cover;border-radius:15px 15px 0 0;background:#EAF3FF}
-.geo-sl-page #vr .geo-sl-card .geo-sl-ico{width:22px;height:22px;margin:13px 17px 2px;color:#7650D5}
-.geo-sl-page #vr .geo-sl-card h3,.geo-sl-page #vr .geo-sl-card p{margin-left:17px;margin-right:17px}
-.geo-sl-page #vr .geo-sl-card h3{color:var(--heading);font-size:16px}
-.geo-sl-page #vr .geo-sl-card p{color:var(--muted-foreground);font-size:14px;line-height:1.5}
-.geo-sl-page #vr .geo-sl-steps{gap:14px;margin-top:28px}
-.geo-sl-page #vr .geo-sl-step{overflow:hidden;padding:0 0 17px;background:#F8FBFF;border:1px solid var(--border);border-radius:16px;box-shadow:none}
-.geo-sl-page #vr .geo-sl-vr-step-media{display:block;width:100%;height:82px;object-fit:cover;object-position:center 45%;background:#EAF3FF}
-.geo-sl-page #vr .geo-sl-step i{display:inline-grid;margin:12px 17px 5px;place-items:center}
-.geo-sl-page #vr .geo-sl-step h3,.geo-sl-page #vr .geo-sl-step p{margin-left:17px;margin-right:17px}
-.geo-sl-page #vr .geo-sl-step h3{color:var(--heading);font-size:16px}
-.geo-sl-page #vr .geo-sl-step p{color:var(--muted-foreground);font-size:13px;line-height:1.5}
-.geo-sl-page #vr .geo-sl-chips{gap:8px;margin-top:20px}
-.geo-sl-page #vr .geo-sl-chip{padding:7px 11px;background:#F3EEFF;color:#6042A8;border-color:rgba(118,80,213,.16);font-size:12px}
-.geo-sl-page #vr .geo-sl-chip:hover{background:#EAE2FF}
-.geo-sl-vr-editions{margin-top:44px;padding-top:clamp(40px,5vw,60px);padding-bottom:clamp(40px,5vw,60px);background:#F8FBFF;color:var(--foreground);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.geo-sl-vr-editions::before,.geo-sl-vr-editions::after{border-color:rgba(118,80,213,.09);opacity:.55}
-.geo-sl-vr-editions .geo-sl-eyebrow{padding:6px 11px;color:#6042A8;background:#F3EEFF;border-color:rgba(118,80,213,.2);text-shadow:none;box-shadow:none;font-size:10px}
-.geo-sl-vr-editions-intro{margin-bottom:25px}
-.geo-sl-vr-editions-intro h2{color:var(--heading);font-size:clamp(27px,3.4vw,38px)}
-.geo-sl-vr-editions-intro h2 span{background:linear-gradient(100deg,#7650D5,#1F6FD6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.geo-sl-vr-editions-intro p{color:var(--muted-foreground);font-size:15px}
-.geo-sl-vr-edition-picker{gap:14px;align-items:stretch}
-.geo-sl-vr-edition{padding:0 0 17px;gap:9px;min-height:0;background:#fff;border:1px solid var(--border);border-radius:16px;color:var(--foreground);box-shadow:0 5px 16px rgba(23,43,69,.045)}
-.geo-sl-vr-edition-media{display:block;width:100%;height:100px;object-fit:cover;border-radius:15px 15px 0 0;background:#EAF3FF}
-.geo-sl-vr-edition>strong,.geo-sl-vr-edition>.edition-short,.geo-sl-vr-edition .edition-expanded{margin-left:18px;margin-right:18px}
-.geo-sl-vr-edition>strong{margin-top:4px;color:var(--heading)!important;font-size:25px}
-.geo-sl-vr-edition .edition-short{color:var(--muted-foreground)!important;font-size:13px}
-.geo-sl-vr-edition .edition-expanded{margin-top:4px;padding-top:11px;border-color:var(--border)}
-.geo-sl-vr-edition .edition-detail-kicker,.geo-sl-vr-edition .edition-detail-fit>span{color:#7650D5!important}
-.geo-sl-vr-edition .edition-description,.geo-sl-vr-edition .edition-detail-fit strong{color:var(--foreground)!important;font-size:13px}
-.geo-sl-vr-edition .edition-detail-fit{margin-top:9px;padding-top:8px;border-color:var(--border)}
-.geo-sl-vr-edition:hover{transform:translateY(-3px);border-color:rgba(118,80,213,.4);box-shadow:0 10px 22px rgba(70,48,140,.08)}
-.geo-sl-vr-edition.is-active{transform:translateY(-3px);border-color:#7650D5;background:#fff;box-shadow:0 10px 22px rgba(70,48,140,.09),0 0 0 1px rgba(118,80,213,.12)}
-.geo-sl-vr-edition:focus-visible{outline:2px solid #7650D5}
-@media(max-width:760px){
- .geo-sl-page #vr .geo-sl-vr-intro{padding-left:16px;padding-right:16px}
- .geo-sl-page #vr .geo-sl-vr-showcase{aspect-ratio:4/3;min-height:190px;max-height:280px}
- .geo-sl-page #vr .geo-sl-vr-showcase video{min-height:190px;max-height:280px}
- .geo-sl-page #vr .geo-sl-vr-card-media{height:125px}
- .geo-sl-page #vr .geo-sl-vr-step-media{height:92px}
- .geo-sl-vr-edition-picker{grid-template-columns:1fr}
- .geo-sl-vr-edition-media{height:135px}
+.geo-sl-page #vr .geo-sl-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0}
+.geo-sl-page #vr .geo-sl-card{display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:21px 19px;background:#FFFFFF;border:1px solid #DCE6F2;border-radius:15px;box-shadow:0 4px 14px rgba(23,43,69,.035);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.geo-sl-page #vr .geo-sl-card:hover{transform:translateY(-3px);border-color:rgba(118,80,213,.32);box-shadow:0 9px 22px rgba(23,43,69,.07)}
+.geo-sl-page #vr .geo-sl-card .geo-sl-ico{width:25px;height:25px;margin:0 0 16px;color:#7650D5}
+.geo-sl-page #vr .geo-sl-card h3{margin:0 0 8px;color:#172B45;font-size:16px;line-height:1.35}
+.geo-sl-page #vr .geo-sl-card p{margin:0;color:#526783;font-size:13.5px;line-height:1.55}
+.geo-sl-page #vr .geo-sl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 0}
+.geo-sl-page #vr .geo-sl-step{display:grid;grid-template-columns:38px 1fr;column-gap:13px;align-content:start;min-height:0;padding:21px;background:#FFFFFF;border:1px solid #DCE6F2;border-radius:15px;box-shadow:none;transition:border-color .25s ease,transform .25s ease}
+.geo-sl-page #vr .geo-sl-step:hover{transform:translateY(-3px);border-color:rgba(118,80,213,.32);box-shadow:0 8px 20px rgba(23,43,69,.05)}
+.geo-sl-page #vr .geo-sl-step i{grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;margin:0;border-radius:50%;background:#F0EBFF;color:#6849B7;font:700 14px var(--font-mono,monospace);font-style:normal;box-shadow:none}
+.geo-sl-page #vr .geo-sl-step h3{margin:3px 0 7px;color:#172B45;font-size:16px}
+.geo-sl-page #vr .geo-sl-step p{grid-column:2;margin:0;color:#526783;font-size:13.5px;line-height:1.55}
+.geo-sl-page #vr .geo-sl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 0}
+.geo-sl-page #vr .geo-sl-chip{padding:7px 11px;background:#FFFFFF;color:#526783;border:1px solid #DCE6F2;border-radius:999px;font-size:12px}
+.geo-sl-page #vr .geo-sl-chip:hover{background:#F0EBFF;border-color:rgba(118,80,213,.25)}
+@media(max-width:900px){.geo-sl-page #vr .geo-sl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .geo-sl-prod#vr{padding:34px 0!important}
+ .geo-sl-page #vr .geo-sl-vr-intro{padding:0 16px}
+ .geo-sl-page #vr .geo-sl-prodhead.vrh{align-items:flex-start;gap:12px;padding:20px}
+ .geo-sl-page #vr .geo-sl-prodhead.vrh .geo-sl-ico{width:32px;height:32px}
+ .geo-sl-page #vr .geo-sl-vr-showcase{aspect-ratio:4/3;min-height:190px;max-height:270px;margin:18px 0 24px}
+ .geo-sl-page #vr .geo-sl-vr-showcase video{min-height:190px;max-height:270px}
+ .geo-sl-page #vr .geo-sl-cards{grid-template-columns:1fr;gap:10px}
+ .geo-sl-page #vr .geo-sl-card{min-height:0;padding:18px}
+ .geo-sl-page #vr .geo-sl-steps{grid-template-columns:1fr;gap:10px;margin-top:18px}
+ .geo-sl-page #vr .geo-sl-step{padding:18px}
+ .geo-sl-page #vr .geo-sl-chips{justify-content:flex-start}
 }
-@media(prefers-reduced-motion:reduce){.geo-sl-page #vr .geo-sl-vr-showcase video{animation:none}}
+@media(prefers-reduced-motion:reduce){.geo-sl-page #vr *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body><div class="mp-wrap">
@@ -3329,15 +3312,15 @@ body{background:#F7FAFF;color:var(--sl-ink)}
   <div class="geo-sl-vr-showcase-caption"><span>SIMLAB VR STUDIO</span><strong>Del modelo 3D a una experiencia interactiva</strong></div>
 </div>
 <div class="geo-sl-cards">
-<div class="geo-sl-card"><img class="geo-sl-vr-card-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/2024/a2.png" alt="Escenario de capacitación vocacional creado con SimLab VR" loading="lazy"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><h3>Capacitación y educación</h3><p>Seguridad, procesos, mantenimiento, clases y laboratorios, con práctica sin riesgos.</p></div>
-<div class="geo-sl-card"><img class="geo-sl-vr-card-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/1.png" alt="Objetos interactivos en SimLab VR Studio" loading="lazy"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg><h3>Demostración de producto</h3><p>Muestra maquinaria, equipos o mobiliario sin moverlos, donde esté tu cliente.</p></div>
-<div class="geo-sl-card"><img class="geo-sl-vr-card-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/4.png" alt="Diseño de iluminación y entorno de una escena 3D" loading="lazy"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg><h3>Recorridos y presentaciones</h3><p>Instalaciones, proyectos o aulas que se recorren a escala real.</p></div>
-<div class="geo-sl-card"><img class="geo-sl-vr-card-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/2.png" alt="Importación de formatos de modelos 3D" loading="lazy"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><h3>Revisión de diseño</h3><p>Revisa un modelo a tamaño real antes de fabricarlo.</p></div>
+<div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><h3>Capacitación y educación</h3><p>Seguridad, procesos, mantenimiento, clases y laboratorios, con práctica sin riesgos.</p></div>
+<div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/></svg><h3>Demostración de producto</h3><p>Muestra maquinaria, equipos o mobiliario sin moverlos, donde esté tu cliente.</p></div>
+<div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg><h3>Recorridos y presentaciones</h3><p>Instalaciones, proyectos o aulas que se recorren a escala real.</p></div>
+<div class="geo-sl-card"><svg class="geo-sl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><h3>Revisión de diseño</h3><p>Revisa un modelo a tamaño real antes de fabricarlo.</p></div>
 </div>
 <div class="geo-sl-steps">
-<div class="geo-sl-step"><img class="geo-sl-vr-step-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/2.png" alt="Importación de modelos 3D" loading="lazy"><i>1</i><h3>Importa tu modelo</h3><p>Desde tu CAD o un escaneo 3D: más de 30 formatos, como STEP, SolidWorks, Inventor, Rhino, STL u OBJ.</p></div>
-<div class="geo-sl-step"><img class="geo-sl-vr-step-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/new2/10.png" alt="Creación visual de lógica e interacciones" loading="lazy"><i>2</i><h3>Agrega interacción</h3><p>Define qué pasa cuando la persona toca, mueve o responde, de forma visual y sin escribir código.</p></div>
-<div class="geo-sl-step"><img class="geo-sl-vr-step-media" src="https://www.simlab-soft.com/Simlabimages/vrstudio/2023/Asset%2017.png" alt="Visualización de experiencias con SimLab VR Viewer" loading="lazy"><i>3</i><h3>Compártelo</h3><p>Se ve con el visor gratuito de SimLab. También puedes subirlo a la nube o conectarlo a tu plataforma de capacitación.</p></div>
+<div class="geo-sl-step"><i>1</i><h3>Importa tu modelo</h3><p>Desde tu CAD o un escaneo 3D: más de 30 formatos, como STEP, SolidWorks, Inventor, Rhino, STL u OBJ.</p></div>
+<div class="geo-sl-step"><i>2</i><h3>Agrega interacción</h3><p>Define qué pasa cuando la persona toca, mueve o responde, de forma visual y sin escribir código.</p></div>
+<div class="geo-sl-step"><i>3</i><h3>Compártelo</h3><p>Se ve con el visor gratuito de SimLab. También puedes subirlo a la nube o conectarlo a tu plataforma de capacitación.</p></div>
 </div>
 <div class="geo-sl-chips"><span class="geo-sl-chip">Meta Quest 3</span><span class="geo-sl-chip">Meta Quest 2</span><span class="geo-sl-chip">Pico</span><span class="geo-sl-chip">HTC Vive</span><span class="geo-sl-chip">PC y Mac</span><span class="geo-sl-chip">iOS y Android</span><span class="geo-sl-chip">Plataformas de capacitación (SCORM y xAPI)</span></div>
 </div>
